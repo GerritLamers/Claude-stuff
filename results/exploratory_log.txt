@@ -206,7 +206,11 @@ Key correlations with 95% CIs (Holm-adjusted across the six shared-reality tests
 ==============================================================================
 E8. MEDIATION: verification -> shared reality -> consolidation
 ==============================================================================
-  a (ver  Indirect effect ab = -0.1009, bootstrap 95% CI [-0.3912, 0.1625] (5000 resamples)
+  a (ver -> SR-T)        = 3.172 (SE = 0.109), p < .001
+  b (SR-T -> d' | ver)   = -0.032 (SE = 0.038), p = .403
+  c (total)              = 0.142, p = .053
+  c' (direct)            = 0.243, p = .086
+  Indirect effect ab = -0.1009, bootstrap 95% CI [-0.3912, 0.1625] (5000 resamples)
 
 ==============================================================================
 E9. ROBUSTNESS CHECKS
@@ -247,20 +251,5 @@ condition
 8.0           54      2
 9.0           64      6
   chi2(8) = 16.40, p = .037
-Traceback (most recent call last):
-  File "/home/user/Claude-stuff/analysis/run_exploratory.py", line 407, in <module>
-    
-  File "/home/user/Claude-stuff/analysis/run_exploratory.py", line 402, in main
-    print(f"  n = {len(bel)} of {len(soc)}")
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/json/__init__.py", line 179, in dump
-    for chunk in iterable:
-  File "/usr/lib/python3.11/json/encoder.py", line 432, in _iterencode
-    yield from _iterencode_dict(o, _current_indent_level)
-  File "/usr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
-    yield from chunks
-  File "/usr/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
-    yield from chunks
-  File "/usr/lib/python3.11/json/encoder.py", line 377, in _iterencode_dict
-    raise TypeError(f'keys must be str, int, float, bool or None, '
-TypeError: keys must be str, int, float, bool or None, not tuple
+
+Saved -> /home/user/Claude-stuff/results/exploratory.json

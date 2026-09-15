@@ -1,0 +1,637 @@
+{
+  "n_final": 487,
+  "exclusions": [
+    {
+      "step": "Raw responses in export",
+      "n": 558
+    },
+    {
+      "step": "Completed the survey",
+      "n": 504
+    },
+    {
+      "step": "Trait-attribution task data present",
+      "n": 492
+    },
+    {
+      "step": "Passed both attention checks",
+      "n": 488
+    },
+    {
+      "step": "Unique Prolific ID",
+      "n": 488
+    },
+    {
+      "step": "Plausible completion time (3-90 min)",
+      "n": 487
+    }
+  ],
+  "age_m": "40.0",
+  "age_sd": "13.5",
+  "gender": {
+    "Female": 272,
+    "Male": 209,
+    "Prefer not to say": 3,
+    "Non-binary / third gender": 3
+  },
+  "education": {
+    "4 year degree": 175,
+    "Professional degree": 105,
+    "Some college": 97,
+    "High school graduate": 53,
+    "2 year degree": 50,
+    "Doctorate": 6,
+    "Less than high school": 1
+  },
+  "duration_median": "10.8",
+  "recruit_yes": 223,
+  "english_yes": 482,
+  "believed_n": 65,
+  "believed_pct": "13.3",
+  "alphas": {
+    "srt_scale": ".98",
+    "epistemic_trust": ".96",
+    "relational_motivation": ".90"
+  },
+  "cells": [
+    {
+      "source": "informational",
+      "verification": "no",
+      "sequence": "middle",
+      "n": 54
+    },
+    {
+      "source": "informational",
+      "verification": "yes",
+      "sequence": "middle",
+      "n": 58
+    },
+    {
+      "source": "none",
+      "verification": "control",
+      "sequence": "none",
+      "n": 64
+    },
+    {
+      "source": "social",
+      "verification": "no",
+      "sequence": "first",
+      "n": 49
+    },
+    {
+      "source": "social",
+      "verification": "no",
+      "sequence": "last",
+      "n": 45
+    },
+    {
+      "source": "social",
+      "verification": "no",
+      "sequence": "middle",
+      "n": 54
+    },
+    {
+      "source": "social",
+      "verification": "yes",
+      "sequence": "first",
+      "n": 63
+    },
+    {
+      "source": "social",
+      "verification": "yes",
+      "sequence": "last",
+      "n": 56
+    },
+    {
+      "source": "social",
+      "verification": "yes",
+      "sequence": "middle",
+      "n": 44
+    }
+  ],
+  "n_social": 311,
+  "n_info": 112,
+  "n_control": 64,
+  "mc_social": "t(294.2) = 46.46, p < .001, d = 5.31, 95% CI [4.83, 5.78]",
+  "mc_social_means": [
+    "3.84",
+    "1.25"
+  ],
+  "mc_info": "t(108.4) = 8.37, p < .001, d = 1.59, 95% CI [1.16, 2.01]",
+  "mc_info_means": [
+    "3.52",
+    "1.87"
+  ],
+  "shared_reality_table": [
+    {
+      "measure": "Shared reality (SR-T, 1–7)",
+      "ver_m": "5.50",
+      "ver_sd": "0.88",
+      "nov_m": "2.33",
+      "nov_sd": "1.05",
+      "t": "28.75",
+      "df": "288.1",
+      "p": "p < .001",
+      "d": "3.29",
+      "ci": "[2.95, 3.63]",
+      "text": "t(288.1) = 28.75, p < .001, d = 3.29, 95% CI [2.95, 3.63]"
+    },
+    {
+      "measure": "Epistemic trust (1–7)",
+      "ver_m": "5.44",
+      "ver_sd": "1.02",
+      "nov_m": "3.62",
+      "nov_sd": "1.21",
+      "t": "14.27",
+      "df": "288.8",
+      "p": "p < .001",
+      "d": "1.63",
+      "ci": "[1.38, 1.89]",
+      "text": "t(288.8) = 14.27, p < .001, d = 1.63, 95% CI [1.38, 1.89]"
+    },
+    {
+      "measure": "Relational motivation (1–7)",
+      "ver_m": "4.85",
+      "ver_sd": "1.21",
+      "nov_m": "3.51",
+      "nov_sd": "1.35",
+      "t": "9.21",
+      "df": "296.5",
+      "p": "p < .001",
+      "d": "1.05",
+      "ci": "[0.81, 1.29]",
+      "text": "t(296.5) = 9.21, p < .001, d = 1.05, 95% CI [0.81, 1.29]"
+    },
+    {
+      "measure": "Final shared-reality slider (0–100)",
+      "ver_m": "77.98",
+      "ver_sd": "16.51",
+      "nov_m": "26.42",
+      "nov_sd": "21.42",
+      "t": "23.60",
+      "df": "275.6",
+      "p": "p < .001",
+      "d": "2.71",
+      "ci": "[2.40, 3.02]",
+      "text": "t(275.6) = 23.60, p < .001, d = 2.71, 95% CI [2.40, 3.02]"
+    }
+  ],
+  "srt_anova_inter": "F(2, 305) = 4.62, p = .011, η²p = .029, 90% CI [.004, .063]",
+  "trust_anova_inter": "F(2, 305) = 4.62, p = .011, η²p = .029, 90% CI [.004, .063]",
+  "relmot_anova_inter": "F(2, 305) = 1.27, p = .283, η²p = .008, 90% CI [.000, .028]",
+  "traj_means": [
+    {
+      "verification": "control",
+      "sequence": "none",
+      "0": 52.8,
+      "1": 53.9,
+      "3": 56.5,
+      "5": 55.6
+    },
+    {
+      "verification": "no",
+      "sequence": "first",
+      "0": 58.1,
+      "1": 71.0,
+      "3": 44.5,
+      "5": 29.9
+    },
+    {
+      "verification": "no",
+      "sequence": "middle",
+      "0": 57.2,
+      "1": 35.1,
+      "3": 53.2,
+      "5": 27.0
+    },
+    {
+      "verification": "no",
+      "sequence": "last",
+      "0": 52.0,
+      "1": 27.8,
+      "3": 15.2,
+      "5": 33.2
+    },
+    {
+      "verification": "yes",
+      "sequence": "first",
+      "0": 54.9,
+      "1": 30.6,
+      "3": 72.3,
+      "5": 84.5
+    },
+    {
+      "verification": "yes",
+      "sequence": "middle",
+      "0": 48.6,
+      "1": 67.1,
+      "3": 57.1,
+      "5": 77.2
+    },
+    {
+      "verification": "yes",
+      "sequence": "last",
+      "0": 64.5,
+      "1": 79.7,
+      "3": 85.6,
+      "5": 74.8
+    }
+  ],
+  "odd_shift_yes": {
+    "inc": "52.9",
+    "cons": "78.2",
+    "text": "t(162) = -11.76, p < .001, dz = -0.92, 95% CI [-1.10, -0.74]"
+  },
+  "odd_shift_no": {
+    "inc": "53.0",
+    "cons": "30.2",
+    "text": "t(147) = 12.09, p < .001, dz = 0.99, 95% CI [0.80, 1.19]"
+  },
+  "control_drift": "t(63) = 1.52, p = .135",
+  "control_traj": [
+    {
+      "round": 0,
+      "mean": 52.81,
+      "std": 25.53,
+      "count": 64
+    },
+    {
+      "round": 1,
+      "mean": 53.92,
+      "std": 24.93,
+      "count": 64
+    },
+    {
+      "round": 3,
+      "mean": 56.47,
+      "std": 22.7,
+      "count": 64
+    },
+    {
+      "round": 5,
+      "mean": 55.56,
+      "std": 23.18,
+      "count": 64
+    }
+  ],
+  "primary_rows": [
+    {
+      "effect": "Social verification",
+      "df1": 1,
+      "df2": 305,
+      "F": 3.5681309451616645,
+      "p": 0.05984713163190387,
+      "eta2p": 0.011563510898653977,
+      "ci_low": 0.0,
+      "ci_high": 0.03915609443359772,
+      "F_s": "3.57",
+      "p_s": "p = .060",
+      "eta_s": ".012",
+      "ci_s": "[.000, .039]",
+      "df_s": "1, 305"
+    },
+    {
+      "effect": "Sequence position",
+      "df1": 2,
+      "df2": 305,
+      "F": 0.24574926275035153,
+      "p": 0.782273022010134,
+      "eta2p": 0.001608877915991091,
+      "ci_low": 0.0,
+      "ci_high": 0.010679560878211211,
+      "F_s": "0.25",
+      "p_s": "p = .782",
+      "eta_s": ".002",
+      "ci_s": "[.000, .011]",
+      "df_s": "2, 305"
+    },
+    {
+      "effect": "Verification × Sequence",
+      "df1": 2,
+      "df2": 305,
+      "F": 0.1941250033796422,
+      "p": 0.8236566256724281,
+      "eta2p": 0.0012713324980600633,
+      "ci_low": 0.0,
+      "ci_high": 0.008938607947302654,
+      "F_s": "0.19",
+      "p_s": "p = .824",
+      "eta_s": ".001",
+      "ci_s": "[.000, .009]",
+      "df_s": "2, 305"
+    },
+    {
+      "effect": "Applicant (within)",
+      "df1": 1,
+      "df2": 305,
+      "F": 852.112230667037,
+      "p": 2.6081513488765515e-90,
+      "eta2p": 0.7364127766377704,
+      "ci_low": 0.6978662771724277,
+      "ci_high": 0.7662228942658479,
+      "F_s": "852.11",
+      "p_s": "p < .001",
+      "eta_s": ".736",
+      "ci_s": "[.698, .766]",
+      "df_s": "1, 305"
+    },
+    {
+      "effect": "Applicant × Verification",
+      "df1": 1,
+      "df2": 305,
+      "F": 0.10694648979379655,
+      "p": 0.7438719817514617,
+      "eta2p": 0.00035052132055398495,
+      "ci_low": 0.0,
+      "ci_high": 0.010906688446730168,
+      "F_s": "0.11",
+      "p_s": "p = .744",
+      "eta_s": ".000",
+      "ci_s": "[.000, .011]",
+      "df_s": "1, 305"
+    },
+    {
+      "effect": "Applicant × Sequence",
+      "df1": 2,
+      "df2": 305,
+      "F": 0.921180544255946,
+      "p": 0.39915339424696455,
+      "eta2p": 0.00600425926190955,
+      "ci_low": 0.0,
+      "ci_high": 0.023704277198631257,
+      "F_s": "0.92",
+      "p_s": "p = .399",
+      "eta_s": ".006",
+      "ci_s": "[.000, .024]",
+      "df_s": "2, 305"
+    },
+    {
+      "effect": "Applicant × Verification × Sequence",
+      "df1": 2,
+      "df2": 305,
+      "F": 0.47838679433561077,
+      "p": 0.6202466737949006,
+      "eta2p": 0.0031271528243970483,
+      "ci_low": 0.0,
+      "ci_high": 0.016291145128611528,
+      "F_s": "0.48",
+      "p_s": "p = .620",
+      "eta_s": ".003",
+      "ci_s": "[.000, .016]",
+      "df_s": "2, 305"
+    }
+  ],
+  "primary_ver": "F(1, 305) = 3.57, p = .060, η²p = .012, 90% CI [.000, .039]",
+  "primary_seq": "F(2, 305) = 0.25, p = .782, η²p = .002, 90% CI [.000, .011]",
+  "primary_inter": "F(2, 305) = 0.19, p = .824, η²p = .001, 90% CI [.000, .009]",
+  "primary_within": "F(1, 305) = 852.11, p < .001, η²p = .736, 90% CI [.698, .766]",
+  "primary_within_ver": "F(1, 305) = 0.11, p = .744, η²p = .000, 90% CI [.000, .011]",
+  "primary_within_seq": "F(2, 305) = 0.92, p = .399, η²p = .006, 90% CI [.000, .024]",
+  "primary_within_3way": "F(2, 305) = 0.48, p = .620, η²p = .003, 90% CI [.000, .016]",
+  "applicant_within": {
+    "chosen": "2.11",
+    "chosen_sd": "1.01",
+    "notchosen": "-1.06",
+    "notchosen_sd": "1.27",
+    "text": "t(310) = 29.61, p < .001, dz = 1.68, 95% CI [1.51, 1.85]"
+  },
+  "ver_effect_mean": {
+    "ver_m": "0.59",
+    "ver_sd": "0.68",
+    "n1": 163,
+    "nov_m": "0.45",
+    "nov_sd": "0.60",
+    "n2": 148,
+    "text": "t(308.9) = 1.95, p = .052, d = 0.22, 95% CI [-0.00, 0.44]",
+    "p_one": "p = .026"
+  },
+  "ver_effect_chosen": "t(301.3) = 1.02, p = .309, d = 0.12, 95% CI [-0.11, 0.34]",
+  "ver_effect_notchosen": "t(305.8) = 1.17, p = .243, d = 0.13, 95% CI [-0.09, 0.35]",
+  "ver_effect_positive": "t(308.9) = 1.90, p = .059, d = 0.21, 95% CI [-0.01, 0.44]",
+  "ver_effect_negative": "t(308.9) = 1.47, p = .142, d = 0.17, 95% CI [-0.06, 0.39]",
+  "mde": "0.32",
+  "valence_within": "F(1, 305) = 12.41, p < .001, η²p = .039, 90% CI [.011, .080]",
+  "valence_within_seq": "F(2, 305) = 3.30, p = .038, η²p = .021, 90% CI [.001, .051]",
+  "assumptions": "Shapiro–Wilk W = 0.967, p < .001; Levene's W = 0.824, p = .533; skew = 0.74, kurtosis = 0.95",
+  "dprime_desc_table": [
+    {
+      "verification": "Verification",
+      "sequence": "First",
+      "n": 63,
+      "chosen": "2.18",
+      "chosen_sd": "1.00",
+      "notchosen": "-1.02",
+      "notchosen_sd": "1.56",
+      "overall": "0.58",
+      "overall_sd": "0.73"
+    },
+    {
+      "verification": "Verification",
+      "sequence": "Middle",
+      "n": 44,
+      "chosen": "2.04",
+      "chosen_sd": "0.95",
+      "notchosen": "-0.85",
+      "notchosen_sd": "1.19",
+      "overall": "0.60",
+      "overall_sd": "0.63"
+    },
+    {
+      "verification": "Verification",
+      "sequence": "Last",
+      "n": 56,
+      "chosen": "2.24",
+      "chosen_sd": "0.98",
+      "notchosen": "-1.05",
+      "notchosen_sd": "1.31",
+      "overall": "0.59",
+      "overall_sd": "0.65"
+    },
+    {
+      "verification": "No verification",
+      "sequence": "First",
+      "n": 49,
+      "chosen": "2.15",
+      "chosen_sd": "1.11",
+      "notchosen": "-1.32",
+      "notchosen_sd": "1.17",
+      "overall": "0.41",
+      "overall_sd": "0.58"
+    },
+    {
+      "verification": "No verification",
+      "sequence": "Middle",
+      "n": 54,
+      "chosen": "1.95",
+      "chosen_sd": "1.00",
+      "notchosen": "-1.11",
+      "notchosen_sd": "1.03",
+      "overall": "0.42",
+      "overall_sd": "0.55"
+    },
+    {
+      "verification": "No verification",
+      "sequence": "Last",
+      "n": 45,
+      "chosen": "2.05",
+      "chosen_sd": "1.03",
+      "notchosen": "-1.01",
+      "notchosen_sd": "1.20",
+      "overall": "0.52",
+      "overall_sd": "0.69"
+    }
+  ],
+  "seq_contrasts": {
+    "first vs last (primacy vs recency)": "t(209.2) = -0.57, p = .570, d = -0.08, 95% CI [-0.35, 0.19]",
+    "first vs middle": "t(208.0) = 0.12, p = .905, d = 0.02, 95% CI [-0.25, 0.29]",
+    "middle vs last": "t(195.6) = -0.70, p = .483, d = -0.10, 95% CI [-0.38, 0.18]"
+  },
+  "simple_effects": {
+    "first": "t(110.0) = 1.36, p = .176, d = 0.25, 95% CI [-0.12, 0.63]",
+    "middle": "t(86.3) = 1.44, p = .153, d = 0.30, 95% CI [-0.10, 0.70]",
+    "last": "t(92.4) = 0.55, p = .583, d = 0.11, 95% CI [-0.28, 0.50]"
+  },
+  "gee_consistency": "b = 1.59, SE = 0.19, z = 8.45, p < .001, OR = 4.88",
+  "gee_threeway": "b = 0.62, SE = 0.27, z = 2.30, p = .021, OR = 1.86",
+  "gee_pos": "b = 1.72, SE = 0.14, z = 11.93, p < .001, OR = 5.56",
+  "gee_chosen": "b = -0.68, SE = 0.11, z = -6.21, p < .001, OR = 0.51",
+  "consistency_gap": {
+    "ver": ".190",
+    "nov": ".137",
+    "text": "t(308.5) = 2.26, p = .025, d = 0.25, 95% CI [0.03, 0.48]"
+  },
+  "source_ver": "F(1, 206) = 12.72, p < .001, η²p = .058, 90% CI [.017, .116]",
+  "source_src": "F(1, 206) = 0.76, p = .383, η²p = .004, 90% CI [.000, .030]",
+  "source_inter": "F(1, 206) = 2.21, p = .139, η²p = .011, 90% CI [.000, .045]",
+  "source_simple_social": "t(86.3) = 1.44, p = .153, d = 0.30, 95% CI [-0.10, 0.70]",
+  "source_simple_info": "t(109.8) = 3.64, p < .001, d = 0.69, 95% CI [0.30, 1.07]",
+  "source_desc": [
+    {
+      "ver_source": "informational",
+      "verification": "no",
+      "count": 54,
+      "mean": 0.2208038612627774,
+      "std": 0.5841927780413719,
+      "se": 0.07949856764557502,
+      "ci95": 0.15945393368861877
+    },
+    {
+      "ver_source": "informational",
+      "verification": "yes",
+      "count": 58,
+      "mean": 0.6466267113718331,
+      "std": 0.6543213522015219,
+      "se": 0.08591660270153201,
+      "ci95": 0.17204502928944626
+    },
+    {
+      "ver_source": "social",
+      "verification": "no",
+      "count": 54,
+      "mean": 0.419644889918499,
+      "std": 0.5548989038441803,
+      "se": 0.0755121762915527,
+      "ci95": 0.15145824519451873
+    },
+    {
+      "ver_source": "social",
+      "verification": "yes",
+      "count": 44,
+      "mean": 0.5950206483694852,
+      "std": 0.6326360365615593,
+      "se": 0.09537347100601148,
+      "ci95": 0.1923389349911044
+    }
+  ],
+  "confidence_ver": "F(1, 206) = 4.34, p = .039, η²p = .021, 90% CI [.001, .063]",
+  "control_contrasts": {
+    "social_yes": "t(144.7) = 0.91, p = .362, d = 0.12, 95% CI [-0.17, 0.41]",
+    "social_no": "t(134.0) = -0.77, p = .445, d = -0.11, 95% CI [-0.40, 0.18]",
+    "informational_yes": "t(110.4) = 1.24, p = .219, d = 0.23, 95% CI [-0.13, 0.58]",
+    "informational_no": "t(108.7) = -2.80, p = .006, d = -0.52, 95% CI [-0.89, -0.15]"
+  },
+  "omnibus_condition": "F(8, 478) = 2.39, p = .016, η²p = .038, 90% CI [.004, .055]",
+  "control_dprime": {
+    "m": "0.51",
+    "sd": "0.54",
+    "n": 64
+  },
+  "lat_within": "F(1, 305) = 64.72, p < .001, η²p = .175, 90% CI [.115, .237]",
+  "lat_ver": "F(1, 305) = 0.06, p = .814, η²p = .000, 90% CI [.000, .009]",
+  "lat_within_ver": "F(1, 305) = 0.85, p = .356, η²p = .003, 90% CI [.000, .021]",
+  "lat_consistency": "M = 1787 ms vs 1791 ms, t(310) = -0.34, p = .737, dz = -0.02",
+  "rt_chosen": "1730",
+  "rt_notchosen": "1856",
+  "rt_trim_pct": "5.5",
+  "correlations": [
+    {
+      "pair": "dprime_mean – srt_scale",
+      "r": ".069",
+      "n": 311,
+      "ci": "[-.042, .179]",
+      "p": "p = .222",
+      "p_adj": "p = 1.000"
+    },
+    {
+      "pair": "dprime_mean – epistemic_trust",
+      "r": "-.035",
+      "n": 311,
+      "ci": "[-.146, .077]",
+      "p": "p = .539",
+      "p_adj": "p = 1.000"
+    },
+    {
+      "pair": "dprime_mean – relational_motivation",
+      "r": "-.062",
+      "n": 311,
+      "ci": "[-.172, .049]",
+      "p": "p = .275",
+      "p_adj": "p = 1.000"
+    },
+    {
+      "pair": "dprime_mean – srt_end",
+      "r": ".035",
+      "n": 311,
+      "ci": "[-.077, .145]",
+      "p": "p = .543",
+      "p_adj": "p = 1.000"
+    },
+    {
+      "pair": "dprime_mean – confidence",
+      "r": ".018",
+      "n": 311,
+      "ci": "[-.093, .129]",
+      "p": "p = .751",
+      "p_adj": "p = 1.000"
+    },
+    {
+      "pair": "dprime_chosen – srt_scale",
+      "r": ".096",
+      "n": 311,
+      "ci": "[-.015, .205]",
+      "p": "p = .091",
+      "p_adj": "p = .546"
+    }
+  ],
+  "mediation": {
+    "a": "3.172",
+    "b": "-0.032",
+    "c": "0.142",
+    "c_prime": "0.243",
+    "ab": "-0.101",
+    "ci": "[-0.391, 0.163]",
+    "n": 311
+  },
+  "robust_believers": "t(38.6) = 1.65, p = .106, d = 0.50, 95% CI [-0.13, 1.12]",
+  "robust_norecruit": "t(157.0) = 1.51, p = .134, d = 0.24, 95% CI [-0.08, 0.55]",
+  "robust_covariate": "F(1, 304) = 3.57, p = .060, η²p = .012, 90% CI [.000, .039]",
+  "robust_susp_mod": "F(1, 307) = 0.93, p = .335, η²p = .003, 90% CI [.000, .022]",
+  "robust_susp_ver": "F(1, 307) = 4.15, p = .042, η²p = .013, 90% CI [.000, .042]",
+  "attrition": "χ²(8) = 16.40, p = .037",
+  "yes_rates": {
+    "chosen_negative": ".16",
+    "chosen_positive": ".86",
+    "notchosen_negative": ".30",
+    "notchosen_positive": ".67"
+  }
+}
