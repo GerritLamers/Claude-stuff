@@ -87,6 +87,10 @@ def cohens_d(x: np.ndarray, y: np.ndarray, conf: float = 0.95) -> dict:
             return np.nan
 
     lo_ncp, hi_ncp = solve(1 - alpha), solve(alpha)
+    if np.isnan(lo_ncp) or np.isnan(hi_ncp):
+        se = np.sqrt((n1 + n2) / (n1 * n2) + d**2 / (2 * (n1 + n2)))
+        z = stats.norm.ppf(1 - alpha)
+        return dict(d=d, ci_low=d - z * se, ci_high=d + z * se, n1=n1, n2=n2)
     return dict(d=d, ci_low=lo_ncp * se_factor, ci_high=hi_ncp * se_factor, n1=n1, n2=n2)
 
 
@@ -104,17 +108,23 @@ def cohens_dz(diff: np.ndarray, conf: float = 0.95) -> dict:
         def eq(ncp):
             return stats.nct.cdf(t_obs, df, ncp) - target
 
-        try:
-            return optimize.brentq(eq, t_obs - 20, t_obs + 20)
-        except ValueError:
-            return np.nan
+        span = 20.0
+        while span < 400:  # widen until the root is bracketed
+            lo, hi = t_obs - span, t_obs + span
+            if eq(lo) * eq(hi) < 0:
+                try:
+                    return optimize.brentq(eq, lo, hi)
+                except ValueError:
+                    break
+            span *= 2
+        return np.nan
 
-    return dict(
-        dz=dz,
-        ci_low=solve(1 - alpha) / np.sqrt(n),
-        ci_high=solve(alpha) / np.sqrt(n),
-        n=n,
-    )
+    lo_ncp, hi_ncp = solve(1 - alpha), solve(alpha)
+    if np.isnan(lo_ncp) or np.isnan(hi_ncp):
+        se = np.sqrt(1 / n + dz**2 / (2 * n))
+        z = stats.norm.ppf(1 - alpha)
+        return dict(dz=dz, ci_low=dz - z * se, ci_high=dz + z * se, n=n)
+    return dict(dz=dz, ci_low=lo_ncp / np.sqrt(n), ci_high=hi_ncp / np.sqrt(n), n=n)
 
 
 # ------------------------------------------------------------------------------- ANOVA

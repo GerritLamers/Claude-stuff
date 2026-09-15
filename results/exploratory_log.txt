@@ -1,0 +1,266 @@
+
+==============================================================================
+E1. SHARED-REALITY TRAJECTORY ACROSS ROUNDS
+==============================================================================
+
+Means by condition and timepoint:
+round                     0     1     3     5
+verification sequence                        
+control      none      52.8  53.9  56.5  55.6
+no           first     58.1  71.0  44.5  29.9
+             middle    57.2  35.1  53.2  27.0
+             last      52.0  27.8  15.2  33.2
+yes          first     54.9  30.6  72.3  84.5
+             middle    48.6  67.1  57.1  77.2
+             last      64.5  79.7  85.6  74.8
+
+Shared reality after the inconsistent round vs. after consistent rounds:
+  verification = yes: inconsistent M = 52.9, consistent M = 78.2, t(162) = -11.76, p < .001, dz = -0.92 [-1.10, -0.74]
+  verification = no: inconsistent M = 53.0, consistent M = 30.2, t(147) = 12.09, p < .001, dz = 0.99 [0.80, 1.19]
+
+Growth model (random intercepts), fixed effects:
+                                                      Coef.  ...   0.975]
+Intercept                                            48.469  ...   53.354
+C(verification)[T.yes]                               13.980  ...   20.493
+C(sequence)[T.middle]                               -10.056  ...   -3.310
+C(sequence)[T.last]                                 -23.077  ...  -16.017
+C(verification)[T.yes]:C(sequence)[T.middle]         14.750  ...   24.270
+C(verification)[T.yes]:C(sequence)[T.last]           40.645  ...   50.093
+round_c                                             -10.265  ...   -8.634
+round_c:C(verification)[T.yes]                       23.761  ...   25.936
+round_c:C(sequence)[T.middle]                         8.247  ...   10.500
+round_c:C(sequence)[T.last]                          11.632  ...   13.990
+round_c:C(verification)[T.yes]:C(sequence)[T.mi...  -19.209  ...  -16.029
+round_c:C(verification)[T.yes]:C(sequence)[T.last]  -26.333  ...  -23.178
+Group Var                                           213.789  ...         
+
+[13 rows x 6 columns]
+
+Control condition trajectory (no feedback of any kind):
+        mean    std  count
+round                     
+0      52.81  25.53     64
+1      53.92  24.93     64
+3      56.47  22.70     64
+5      55.56  23.18     64
+  T5 vs T0: t(63) = 1.52, p = .135
+
+==============================================================================
+E2. SOCIAL VS INFORMATIONAL VERIFICATION (middle position only)
+==============================================================================
+
+Cell sizes:
+ver_source     verification
+informational  no              54
+               yes             58
+social         no              54
+               yes             44
+
+d' (mean index) by source and verification:
+   ver_source verification  count     mean      std       se     ci95
+informational           no     54 0.220804 0.584193 0.079499 0.159454
+informational          yes     58 0.646627 0.654321 0.085917 0.172045
+       social           no     54 0.419645 0.554899 0.075512 0.151458
+       social          yes     44 0.595021 0.632636 0.095373 0.192339
+
+--- 2 (verification) x 2 (source) x 2 (applicant) mixed ANOVA ---
+  verification                             F(1, 206) =  12.72, p < .001, eta2p = 0.058 [0.017, 0.116]
+  ver_source                               F(1, 206) =   0.76, p = .383, eta2p = 0.004 [0.000, 0.030]
+  verification × ver_source                F(1, 206) =   2.21, p = .139, eta2p = 0.011 [0.000, 0.045]
+  within                                   F(1, 206) = 600.78, p < .001, eta2p = 0.745 [0.698, 0.779]
+  within × verification                    F(1, 206) =   1.41, p = .237, eta2p = 0.007 [0.000, 0.037]
+  within × ver_source                      F(1, 206) =   0.28, p = .597, eta2p = 0.001 [0.000, 0.022]
+  within × verification × ver_source       F(1, 206) =   0.26, p = .609, eta2p = 0.001 [0.000, 0.021]
+
+Simple effects of verification within each source:
+    social: M1 = 0.60 (SD = 0.63, n = 44), M2 = 0.42 (SD = 0.55, n = 54), t(86.3) = 1.44, p = .153, d = 0.30 [-0.10, 0.70]
+    informational: M1 = 0.65 (SD = 0.65, n = 58), M2 = 0.22 (SD = 0.58, n = 54), t(109.8) = 3.64, p < .001, d = 0.69 [0.30, 1.07]
+
+Confidence in own decisions by source:
+
+--- Confidence: 2 x 2 ---
+  verification                             F(1, 206) =   4.34, p = .039, eta2p = 0.021 [0.001, 0.063]
+  ver_source                               F(1, 206) =   2.72, p = .101, eta2p = 0.013 [0.000, 0.050]
+  verification × ver_source                F(1, 206) =   1.26, p = .264, eta2p = 0.006 [0.000, 0.035]
+
+==============================================================================
+E3. CONTROL CONDITION (no verification, no feedback)
+==============================================================================
+
+Control d': chosen M = 2.03, non-chosen M = -1.01, overall M = 0.51 (SD = 0.54, n = 64)
+
+Control vs each social arm (overall consolidation index):
+    social verification = yes vs control: M1 = 0.59 (SD = 0.68, n = 163), M2 = 0.51 (SD = 0.54, n = 64), t(144.7) = 0.91, p = .362, d = 0.12 [-0.17, 0.41]
+    social verification = no vs control: M1 = 0.45 (SD = 0.60, n = 148), M2 = 0.51 (SD = 0.54, n = 64), t(134.0) = -0.77, p = .445, d = -0.11 [-0.40, 0.18]
+    informational verification = yes vs control: M1 = 0.65 (SD = 0.65, n = 58), M2 = 0.51 (SD = 0.54, n = 64), t(110.4) = 1.24, p = .219, d = 0.23 [-0.13, 0.58]
+    informational verification = no vs control: M1 = 0.22 (SD = 0.58, n = 54), M2 = 0.51 (SD = 0.54, n = 64), t(108.7) = -2.80, p = .006, d = -0.52 [-0.89, -0.15]
+
+Omnibus one-way ANOVA across all nine conditions:
+
+--- d' by condition (9 levels) ---
+  condition                                F(8, 478) =   2.39, p = .016, eta2p = 0.038 [0.004, 0.055]
+
+==============================================================================
+E4. TRIAL-LEVEL MIXED-EFFECTS MODELS
+==============================================================================
+
+N trials = 12440, participants = 311
+Logistic GEE (exchangeable working correlation, clustered by participant):
+  yes ~ chosen * valence * verification
+======================================================================================
+                         coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+Intercept             -0.9191      0.086    -10.659      0.000      -1.088      -0.750
+chosen_i              -0.6790      0.109     -6.209      0.000      -0.893      -0.465
+pos                    1.7155      0.144     11.927      0.000       1.434       1.997
+chosen_i:pos           1.5858      0.188      8.450      0.000       1.218       1.954
+ver_i                  0.1438      0.125      1.150      0.250      -0.101       0.389
+chosen_i:ver_i        -0.2731      0.159     -1.713      0.087      -0.586       0.039
+pos:ver_i             -0.3036      0.216     -1.406      0.160      -0.727       0.120
+chosen_i:pos:ver_i     0.6193      0.269      2.302      0.021       0.092       1.147
+======================================================================================
+
+Choice-consistent endorsement rate by verification:
+              consistent_trait  inconsistent_trait    gap
+verification                                             
+no                       0.566               0.429  0.137
+yes                      0.592               0.402  0.190
+  choice-consistency gap: ver vs no-ver: M1 = 0.19 (SD = 0.22, n = 163), M2 = 0.14 (SD = 0.19, n = 148), t(308.5) = 2.26, p = .025, d = 0.25 [0.03, 0.48]
+
+==============================================================================
+E5. WITHIN-PARTICIPANT: CONSOLIDATION FOR THE ODD ROUND'S APPLICANTS
+==============================================================================
+
+Choice-consistency gap for applicants from the odd round vs the other rounds:
+  verification = yes: odd M = 0.160, other M = 0.197, t(162) = -1.20, p = .231, dz = -0.09 [-0.25, 0.06]
+  verification = no: odd M = 0.166, other M = 0.130, t(147) = 1.09, p = .278, dz = 0.09 [-0.07, 0.25]
+
+Choice-consistency gap by serial position of the hiring round:
+              mean    std  count
+hiringTrial                     
+1            0.141  0.349    311
+2            0.157  0.358    311
+3            0.191  0.373    311
+4            0.172  0.384    311
+5            0.161  0.344    311
+  Serial-position model LRT vs intercept-only: see coefficients
+                     Coef. Std.Err.      z  P>|z|  [0.025 0.975]
+Intercept            0.141    0.021  6.891  0.000   0.101  0.182
+C(hiringTrial)[T.2]  0.015    0.027  0.575  0.565  -0.037  0.067
+C(hiringTrial)[T.3]  0.050    0.027  1.877  0.060  -0.002  0.102
+C(hiringTrial)[T.4]  0.031    0.027  1.151  0.250  -0.021  0.083
+C(hiringTrial)[T.5]  0.019    0.027  0.727  0.467  -0.033  0.071
+Group Var            0.021    0.012                             
+
+==============================================================================
+E6. RESPONSE LATENCIES
+==============================================================================
+
+Trials retained after within-participant IQR trimming: 11761 (94.5%)
+
+Mean RT (ms) by cell:
+applicant              chosen  notchosen
+verification sequence                   
+no           first     1565.0     1675.0
+             middle    1750.0     1850.0
+             last      1861.0     1985.0
+yes          first     1699.0     1844.0
+             middle    1746.0     1859.0
+             last      1750.0     1912.0
+
+--- RT mixed ANOVA ---
+  verification                             F(1, 305) =   0.06, p = .814, eta2p = 0.000 [0.000, 0.009]
+  sequence                                 F(2, 305) =   1.46, p = .234, eta2p = 0.009 [0.000, 0.031]
+  verification × sequence                  F(2, 305) =   0.67, p = .515, eta2p = 0.004 [0.000, 0.020]
+  within                                   F(1, 305) =  64.72, p < .001, eta2p = 0.175 [0.115, 0.237]
+  within × verification                    F(1, 305) =   0.85, p = .356, eta2p = 0.003 [0.000, 0.021]
+  within × sequence                        F(2, 305) =   0.42, p = .655, eta2p = 0.003 [0.000, 0.015]
+  within × verification × sequence         F(2, 305) =   0.06, p = .938, eta2p = 0.000 [0.000, 0.001]
+
+RT for choice-consistent vs choice-inconsistent attributions:
+  consistent M = 1787 ms, inconsistent M = 1791 ms, t(310) = -0.34, p = .737, dz = -0.02
+
+==============================================================================
+E7. CORRELATIONS
+==============================================================================
+
+Social conditions, Pearson r:
+                       dprime_mean  dprime_chosen  dprime_notchosen  srt_scale  epistemic_trust  relational_motivation  srt_end  confidence
+dprime_mean                  1.000          0.417             0.688      0.069           -0.035                 -0.062    0.035       0.018
+dprime_chosen                0.417          1.000            -0.373      0.096            0.094                  0.080    0.095       0.159
+dprime_notchosen             0.688         -0.373             1.000     -0.006           -0.110                 -0.127   -0.041      -0.108
+srt_scale                    0.069          0.096            -0.006      1.000            0.794                  0.642    0.913       0.332
+epistemic_trust             -0.035          0.094            -0.110      0.794            1.000                  0.714    0.769       0.327
+relational_motivation       -0.062          0.080            -0.127      0.642            0.714                  1.000    0.633       0.314
+srt_end                      0.035          0.095            -0.041      0.913            0.769                  0.633    1.000       0.378
+confidence                   0.018          0.159            -0.108      0.332            0.327                  0.314    0.378       1.000
+
+Key correlations with 95% CIs (Holm-adjusted across the six shared-reality tests):
+  r(309) = +0.069 [-0.042, +0.179], p = .222, p_adj = 1.000   dprime_mean ~ srt_scale
+  r(309) = -0.035 [-0.146, +0.077], p = .539, p_adj = 1.000   dprime_mean ~ epistemic_trust
+  r(309) = -0.062 [-0.172, +0.049], p = .275, p_adj = 1.000   dprime_mean ~ relational_motivation
+  r(309) = +0.035 [-0.077, +0.145], p = .543, p_adj = 1.000   dprime_mean ~ srt_end
+  r(309) = +0.018 [-0.093, +0.129], p = .751, p_adj = 1.000   dprime_mean ~ confidence
+  r(309) = +0.096 [-0.015, +0.205], p = .091, p_adj = 0.546   dprime_chosen ~ srt_scale
+
+==============================================================================
+E8. MEDIATION: verification -> shared reality -> consolidation
+==============================================================================
+  a (ver  Indirect effect ab = -0.1009, bootstrap 95% CI [-0.3912, 0.1625] (5000 resamples)
+
+==============================================================================
+E9. ROBUSTNESS CHECKS
+==============================================================================
+
+(a) Participants who believed the partner was genuine:
+  n = 42 of 311
+    verification effect: M1 = 0.62 (SD = 0.70, n = 25), M2 = 0.29 (SD = 0.57, n = 17), t(38.6) = 1.65, p = .106, d = 0.50 [-0.13, 1.12]
+
+(b) Excluding participants with prior recruitment experience:
+    verification effect: M1 = 0.60 (SD = 0.70, n = 85), M2 = 0.44 (SD = 0.62, n = 74), t(157.0) = 1.51, p = .134, d = 0.24 [-0.08, 0.55]
+
+(c) Recruitment experience as a covariate:
+
+--- d' with recruitment experience covariate ---
+  verification                             F(1, 304) =   3.57, p = .060, eta2p = 0.012 [0.000, 0.039]
+  sequence                                 F(2, 304) =   0.25, p = .779, eta2p = 0.002 [0.000, 0.011]
+  recruit_experience                       F(1, 304) =   0.01, p = .909, eta2p = 0.000 [0.000, 0.004]
+  verification × sequence                  F(2, 304) =   0.20, p = .822, eta2p = 0.001 [0.000, 0.009]
+
+(d) Suspicion as a moderator:
+
+--- verification x believed partner ---
+  verification                             F(1, 307) =   4.15, p = .042, eta2p = 0.013 [0.000, 0.042]
+  believed_source                          F(1, 307) =   0.43, p = .512, eta2p = 0.001 [0.000, 0.017]
+  verification × believed_source           F(1, 307) =   0.93, p = .335, eta2p = 0.003 [0.000, 0.022]
+
+(e) Differential attrition across conditions (raw export):
+dropped    False  True 
+condition              
+1.0           63      2
+2.0           44      4
+3.0           56      4
+4.0           49     10
+5.0           54     10
+6.0           45     10
+7.0           58      7
+8.0           54      2
+9.0           64      6
+  chi2(8) = 16.40, p = .037
+Traceback (most recent call last):
+  File "/home/user/Claude-stuff/analysis/run_exploratory.py", line 407, in <module>
+    
+  File "/home/user/Claude-stuff/analysis/run_exploratory.py", line 402, in main
+    print(f"  n = {len(bel)} of {len(soc)}")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/usr/lib/python3.11/json/encoder.py", line 377, in _iterencode_dict
+    raise TypeError(f'keys must be str, int, float, bool or None, '
+TypeError: keys must be str, int, float, bool or None, not tuple
