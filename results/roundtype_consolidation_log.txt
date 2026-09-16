@@ -1,0 +1,235 @@
+
+==============================================================================
+A. AUDIT: DID THE ORIGINAL CONSOLIDATION ANALYSIS EXCLUDE THE ODD ROUND?
+==============================================================================
+
+  Denominator TAT_chosen_pos_n takes the value(s): [np.float64(10.0)]
+  5 hiring rounds x 2 traits = 10, so the counter spans every round.
+  Reconstructing it from all 5 rounds of trial data reproduces it exactly: True
+
+  VERDICT: the confirmatory d' was computed over all five rounds. The four
+  pattern-consistent rounds were NOT isolated; the odd round contributed 1/5
+  of every cell. Everything below re-runs the analysis with that fixed.
+
+  Trials per participant per cell, by round type:
+    round_type  applicant  valence 
+    consistent  chosen     negative     8.0
+                           positive     8.0
+                notchosen  negative     8.0
+                           positive     8.0
+    control     chosen     negative    10.0
+                           positive    10.0
+                notchosen  negative    10.0
+                           positive    10.0
+    odd         chosen     negative     2.0
+                           positive     2.0
+                notchosen  negative     2.0
+                           positive     2.0
+
+==============================================================================
+B. PRIMARY DESIGN RE-RUN ON THE FOUR PATTERN-CONSISTENT ROUNDS ONLY
+==============================================================================
+
+  Social-verification conditions (1-6), 2 (verification) x 3 (sequence) x 2 (applicant).
+  d' scored from the 8 trials per applicant x valence cell that carried the treatment.
+
+--- Descriptives, consistent rounds only ---
+                      dprime_chosen              dprime_notchosen              dprime_mean                 gap             
+                               mean    std count             mean    std count        mean    std count   mean    std count
+verification sequence                                                                                                      
+no           first            2.014  1.108    49           -1.271  1.231    49       0.372  0.606    49  0.121  0.203    49
+             middle           1.879  0.939    54           -1.194  1.056    54       0.342  0.562    54  0.110  0.192    54
+             last             1.940  0.965    45           -0.976  1.242    45       0.482  0.719    45  0.162  0.240    45
+yes          first            2.165  0.976    63           -0.844  1.690    63       0.660  0.860    63  0.226  0.296    63
+             middle           1.959  0.908    44           -0.939  1.195    44       0.510  0.645    44  0.169  0.210    44
+             last             2.174  0.959    56           -1.017  1.278    56       0.578  0.661    56  0.186  0.220    56
+
+--- Mixed ANOVA on d', consistent rounds (within factor = applicant) ---
+  verification                             F(1, 305) =   5.46, p = .020, eta2p = 0.018 [0.001, 0.049]
+  sequence                                 F(2, 305) =   0.67, p = .515, eta2p = 0.004 [0.000, 0.020]
+  verification × sequence                  F(2, 305) =   0.53, p = .591, eta2p = 0.003 [0.000, 0.017]
+  within                                   F(1, 305) = 825.68, p < .001, eta2p = 0.730 [0.691, 0.761]
+  within × verification                    F(1, 305) =   0.08, p = .784, eta2p = 0.000 [0.000, 0.010]
+  within × sequence                        F(2, 305) =   0.20, p = .823, eta2p = 0.001 [0.000, 0.009]
+  within × verification × sequence         F(2, 305) =   0.63, p = .532, eta2p = 0.004 [0.000, 0.019]
+
+--- Main effect of social verification, consistent rounds only ---
+  dprime_chosen: yes M = 2.112 (SD = 0.951, n = 163), no M = 1.942 (SD = 1.000, n = 148), t(302.4) = 1.53, p = .126 (one-tailed p = .063), d = 0.17 [-0.05, 0.40]
+  dprime_notchosen: yes M = -0.929 (SD = 1.426, n = 163), no M = -1.153 (SD = 1.172, n = 148), t(306.1) = 1.52, p = .130 (one-tailed p = .065), d = 0.17 [-0.05, 0.39]
+  dprime_mean: yes M = 0.591 (SD = 0.739, n = 163), no M = 0.395 (SD = 0.626, n = 148), t(307.6) = 2.54, p = .011 (one-tailed p = .006), d = 0.29 [0.06, 0.51]
+  gap: yes M = 0.197 (SD = 0.249, n = 163), no M = 0.130 (SD = 0.211, n = 148), t(307.5) = 2.58, p = .010 (one-tailed p = .005), d = 0.29 [0.07, 0.51]
+  cc_rate: yes M = 0.596 (SD = 0.149, n = 163), no M = 0.565 (SD = 0.143, n = 148), t(308.0) = 1.84, p = .067 (one-tailed p = .033), d = 0.21 [-0.01, 0.43]
+  ic_rate: yes M = 0.399 (SD = 0.155, n = 163), no M = 0.436 (SD = 0.165, n = 148), t(301.3) = -2.03, p = .043 (one-tailed p = .978), d = -0.23 [-0.45, -0.01]
+
+--- Same test on all five rounds (the original scoring), for comparison ---
+  dprime_chosen: yes M = 2.166 (SD = 0.979, n = 163), no M = 2.049 (SD = 1.043, n = 148), t(301.3) = 1.02, p = .309 (one-tailed p = .155), d = 0.12 [-0.11, 0.34]
+  dprime_notchosen: yes M = -0.986 (SD = 1.377, n = 163), no M = -1.152 (SD = 1.128, n = 148), t(305.8) = 1.17, p = .243 (one-tailed p = .121), d = 0.13 [-0.09, 0.35]
+  dprime_mean: yes M = 0.590 (SD = 0.677, n = 163), no M = 0.448 (SD = 0.603, n = 148), t(308.9) = 1.95, p = .052 (one-tailed p = .026), d = 0.22 [-0.00, 0.44]
+
+--- Effect-size shift from dropping the odd round (d, verification yes - no) ---
+  dprime_chosen        all 5 rounds d = +0.116   consistent only d = +0.174   change = +0.058 (+50.4%)
+  dprime_notchosen     all 5 rounds d = +0.132   consistent only d = +0.171   change = +0.039 (+29.7%)
+  dprime_mean          all 5 rounds d = +0.221   consistent only d = +0.286   change = +0.066 (+29.9%)
+
+--- Sequence contrasts on dprime_mean, consistent rounds (collapsing over verification) ---
+  first vs last: first M = 0.534 (SD = 0.770, n = 112), last M = 0.535 (SD = 0.686, n = 101), t(211.0) = -0.01, p = .990 (one-tailed p = .505), d = -0.00 [-0.27, 0.27]
+  first vs middle: first M = 0.534 (SD = 0.770, n = 112), middle M = 0.417 (SD = 0.603, n = 98), t(205.6) = 1.23, p = .220 (one-tailed p = .110), d = 0.17 [-0.10, 0.44]
+  middle vs last: middle M = 0.417 (SD = 0.603, n = 98), last M = 0.535 (SD = 0.686, n = 101), t(195.2) = -1.29, p = .199 (one-tailed p = .901), d = -0.18 [-0.46, 0.10]
+
+--- Simple effects of verification within each sequence position, consistent rounds ---
+  first: yes M = 0.660 (SD = 0.860, n = 63), no M = 0.372 (SD = 0.606, n = 49), t(109.0) = 2.08, p = .040 (one-tailed p = .020), d = 0.38 [0.00, 0.76]
+  middle: yes M = 0.510 (SD = 0.645, n = 44), no M = 0.342 (SD = 0.562, n = 54), t(85.9) = 1.36, p = .179 (one-tailed p = .089), d = 0.28 [-0.12, 0.68]
+  last: yes M = 0.578 (SD = 0.661, n = 56), no M = 0.482 (SD = 0.719, n = 45), t(90.6) = 0.69, p = .492 (one-tailed p = .246), d = 0.14 [-0.25, 0.53]
+
+--- Informational verification conditions (7-8), consistent rounds only ---
+  dprime_chosen: yes M = 2.110 (SD = 0.826, n = 58), no M = 1.743 (SD = 1.150, n = 54), t(95.6) = 1.92, p = .057 (one-tailed p = .029), d = 0.37 [-0.01, 0.74]
+  dprime_notchosen: yes M = -0.815 (SD = 1.202, n = 58), no M = -1.448 (SD = 1.188, n = 54), t(109.6) = 2.80, p = .006 (one-tailed p = .003), d = 0.53 [0.15, 0.91]
+  dprime_mean: yes M = 0.647 (SD = 0.681, n = 58), no M = 0.148 (SD = 0.592, n = 54), t(109.5) = 4.15, p < .001 (one-tailed p < .001), d = 0.78 [0.40, 1.16]
+  gap: yes M = 0.218 (SD = 0.234, n = 58), no M = 0.046 (SD = 0.204, n = 54), t(109.5) = 4.14, p < .001 (one-tailed p < .001), d = 0.78 [0.39, 1.16]
+
+--- No-feedback control (condition 9); all five of its rounds are untreated ---
+  dprime_chosen        M = 2.030 (SD = 1.081, n = 64)
+  dprime_notchosen     M = -1.006 (SD = 1.377, n = 64)
+  dprime_mean          M = 0.512 (SD = 0.535, n = 64)
+  gap                  M = 0.162 (SD = 0.185, n = 64)
+
+==============================================================================
+C. CONTRAST: CONSOLIDATION ON THE INCONSISTENT (ODD) ROUND
+==============================================================================
+
+  Round type is within-participant: each treated participant contributes one
+  estimate from the four pattern-consistent rounds and one from the odd round.
+  The odd round delivers the OPPOSITE treatment to the assigned one: it is the
+  disconfirming round when verification = yes, and the single confirming round
+  when verification = no. A crossover is therefore the prediction.
+
+  Scale identity check: within a single round, dprime_mean == 1.9348 x gap (max deviation 0.0e+00).
+  The trial-count-matched d' is therefore the endorsement gap rescaled, and
+  the two would be the same test. The gap is reported below; multiply by
+  1.9348 for the d' equivalent.
+
+--- Within-participant: odd round vs the four consistent rounds (social) ---
+
+  verification = yes (n = 163):
+    gap: odd M = 0.160 (SD = 0.347), consistent M = 0.197 (SD = 0.249), diff = -0.038, t(162) = -1.20, p = .231, dz = -0.09 [-0.25, 0.06]
+      d' equivalent: odd 0.309 vs consistent 0.381
+    cc_rate: odd M = 0.577 (SD = 0.226), consistent M = 0.596 (SD = 0.149), diff = -0.019, t(162) = -0.97, p = .331, dz = -0.08 [-0.23, 0.08]
+    ic_rate: odd M = 0.417 (SD = 0.222), consistent M = 0.399 (SD = 0.155), diff = +0.018, t(162) = 0.95, p = .346, dz = 0.07 [-0.08, 0.23]
+
+  verification = no (n = 148):
+    gap: odd M = 0.166 (SD = 0.367), consistent M = 0.130 (SD = 0.211), diff = +0.036, t(147) = 1.09, p = .278, dz = 0.09 [-0.07, 0.25]
+      d' equivalent: odd 0.320 vs consistent 0.251
+    cc_rate: odd M = 0.566 (SD = 0.238), consistent M = 0.565 (SD = 0.143), diff = +0.000, t(147) = 0.02, p = .983, dz = 0.00 [-0.16, 0.16]
+    ic_rate: odd M = 0.400 (SD = 0.238), consistent M = 0.436 (SD = 0.165), diff = -0.035, t(147) = -1.82, p = .071, dz = -0.15 [-0.31, 0.01]
+
+--- Round-type shift in the gap (odd - consistent) ~ verification x sequence ---
+  grand mean (round-type shift)            F(1, 305) =   0.08, p = .779, eta2p = 0.000 [0.000, 0.010]
+  verification                             F(1, 305) =   1.47, p = .227, eta2p = 0.005 [0.000, 0.026]
+  sequence                                 F(2, 305) =   5.60, p = .004, eta2p = 0.035 [0.007, 0.072]
+  verification × sequence                  F(2, 305) =   1.96, p = .143, eta2p = 0.013 [0.000, 0.037]
+
+--- Is consolidation present at all on the odd round? (gap vs 0) ---
+  verification = yes:
+    odd round                M = 0.160 (SD = 0.347, n = 163), t(162) = 5.87, p < .001, dz = 0.46 [0.30, 0.62]
+    consistent rounds        M = 0.197 (SD = 0.249, n = 163), t(162) = 10.09, p < .001, dz = 0.79 [0.61, 0.97]
+  verification = no:
+    odd round                M = 0.166 (SD = 0.367, n = 148), t(147) = 5.48, p < .001, dz = 0.45 [0.28, 0.62]
+    consistent rounds        M = 0.130 (SD = 0.211, n = 148), t(147) = 7.47, p < .001, dz = 0.61 [0.44, 0.79]
+
+--- Odd-round consolidation benchmarked against the no-feedback control ---
+  The control never received feedback, so its gap is the untreated baseline.
+  The gap is a difference of proportions, so it is comparable across trial counts.
+  odd round, verification = yes, vs control: odd-yes M = 0.160 (SD = 0.347, n = 163), control M = 0.162 (SD = 0.185, n = 64), t(204.9) = -0.06, p = .951 (one-tailed p = .525), d = -0.01 [-0.30, 0.28]
+  odd round, verification = no, vs control: odd-no M = 0.166 (SD = 0.367, n = 148), control M = 0.162 (SD = 0.185, n = 64), t(205.2) = 0.10, p = .920 (one-tailed p = .460), d = 0.01 [-0.28, 0.31]
+  consistent rounds, verification = yes, vs control: cons-yes M = 0.197 (SD = 0.249, n = 163), control M = 0.162 (SD = 0.185, n = 64), t(154.3) = 1.17, p = .245 (one-tailed p = .122), d = 0.15 [-0.14, 0.44]
+  consistent rounds, verification = no, vs control: cons-no M = 0.130 (SD = 0.211, n = 148), control M = 0.162 (SD = 0.185, n = 64), t(135.4) = -1.11, p = .269 (one-tailed p = .865), d = -0.16 [-0.45, 0.14]
+
+--- Crossover test: the verification effect measured on each round type ---
+  On the consistent rounds the yes group got confirmation and the no group
+  disconfirmation; on the odd round those roles swap. If verification drives
+  consolidation, the between-condition difference should shrink or reverse.
+  gap, consistent rounds: yes M = 0.197 (SD = 0.249, n = 163), no M = 0.130 (SD = 0.211, n = 148), t(307.5) = 2.58, p = .010 (one-tailed p = .005), d = 0.29 [0.07, 0.51]
+  gap, odd round: yes M = 0.160 (SD = 0.347, n = 163), no M = 0.166 (SD = 0.367, n = 148), t(301.9) = -0.15, p = .882 (one-tailed p = .559), d = -0.02 [-0.24, 0.21]
+
+  Informational conditions, same crossover:
+    gap, consistent rounds: yes M = 0.218 (SD = 0.234, n = 58), no M = 0.046 (SD = 0.204, n = 54), t(109.5) = 4.14, p < .001 (one-tailed p < .001), d = 0.78 [0.39, 1.16]
+    gap, odd round: yes M = 0.194 (SD = 0.400, n = 58), no M = 0.153 (SD = 0.377, n = 54), t(110.0) = 0.56, p = .576 (one-tailed p = .288), d = 0.11 [-0.27, 0.48]
+
+--- Position-matched test: the same hiring round, odd for some participants ---
+  The shift above is confounded with serial position, because `sequence` IS the
+  position of the odd round: the odd-round estimate always comes from round 1, 3
+  or 5, while the consistent estimate averages the other four. This test removes
+  the confound by holding position fixed. For round k and verification group v,
+  it compares participants assigned inc_pos = k (for whom round k is the odd one)
+  against participants in the same group assigned inc_pos != k (for whom round k
+  carried the assigned treatment). Both sides are single-round, 2-trials-per-cell
+  estimates, so they need no trial-count adjustment.
+
+  verification = yes:
+    round 1: odd M = 0.060 (SD = 0.335, n = 63), consistent M = 0.182 (SD = 0.314, n = 100), t(125.3) = -2.34, p = .021 (one-tailed p = .990), d = -0.38 [-0.70, -0.06]
+    round 3: odd M = 0.290 (SD = 0.349, n = 44), consistent M = 0.195 (SD = 0.381, n = 119), t(83.3) = 1.49, p = .139 (one-tailed p = .069), d = 0.25 [-0.09, 0.60]
+    round 5: odd M = 0.170 (SD = 0.327, n = 56), consistent M = 0.213 (SD = 0.371, n = 107), t(124.7) = -0.76, p = .449 (one-tailed p = .776), d = -0.12 [-0.44, 0.20]
+
+  verification = no:
+    round 1: odd M = 0.128 (SD = 0.343, n = 49), consistent M = 0.159 (SD = 0.389, n = 99), t(107.3) = -0.50, p = .616 (one-tailed p = .692), d = -0.08 [-0.43, 0.26]
+    round 3: odd M = 0.194 (SD = 0.397, n = 54), consistent M = 0.138 (SD = 0.355, n = 94), t(100.8) = 0.86, p = .391 (one-tailed p = .196), d = 0.15 [-0.18, 0.49]
+    round 5: odd M = 0.172 (SD = 0.361, n = 45), consistent M = 0.097 (SD = 0.310, n = 103), t(73.6) = 1.22, p = .228 (one-tailed p = .114), d = 0.23 [-0.12, 0.58]
+
+--- Consolidation by serial position of the hiring round and by round type ---
+                                      mean    std  count
+hiringTrial round_type verification                     
+1           consistent no            0.159  0.389     99
+                       yes           0.182  0.314    100
+            odd        no            0.128  0.343     49
+                       yes           0.060  0.335     63
+2           consistent no            0.108  0.333    148
+                       yes           0.201  0.376    163
+3           consistent no            0.138  0.355     94
+                       yes           0.195  0.381    119
+            odd        no            0.194  0.397     54
+                       yes           0.290  0.349     44
+4           consistent no            0.149  0.389    148
+                       yes           0.193  0.380    163
+5           consistent no            0.097  0.310    103
+                       yes           0.213  0.371    107
+            odd        no            0.172  0.361     45
+                       yes           0.170  0.327     56
+
+==============================================================================
+D. TRIAL-LEVEL CONFIRMATION (GEE LOGISTIC, CLUSTERED ON PARTICIPANT)
+==============================================================================
+
+  Models the raw yes/no endorsements, so the two-trial odd-round cells
+  contribute their actual information instead of a corrected point estimate.
+  This is the one check that shares no machinery with the aggregated indices.
+
+--- Consistent rounds only: yes ~ choice-consistency x verification x sequence ---
+  Intercept                                    b = -0.158 (SE = 0.084), z = -1.89, p = .059, OR = 0.85
+  ver[T.yes]                                   b = -0.302 (SE = 0.123), z = -2.45, p = .014, OR = 0.74
+  seq[T.middle]                                b = -0.065 (SE = 0.125), z = -0.52, p = .606, OR = 0.94
+  seq[T.last]                                  b = -0.253 (SE = 0.136), z = -1.86, p = .063, OR = 0.78
+  ver[T.yes]:seq[T.middle]                     b = +0.175 (SE = 0.172), z = +1.02, p = .309, OR = 1.19
+  ver[T.yes]:seq[T.last]                       b = +0.310 (SE = 0.186), z = +1.67, p = .094, OR = 1.36
+  cc                                           b = +0.488 (SE = 0.117), z = +4.17, p < .001, OR = 1.63
+  cc:ver[T.yes]                                b = +0.433 (SE = 0.195), z = +2.22, p = .027, OR = 1.54
+  cc:seq[T.middle]                             b = -0.046 (SE = 0.157), z = -0.30, p = .768, OR = 0.95
+  cc:seq[T.last]                               b = +0.169 (SE = 0.187), z = +0.91, p = .365, OR = 1.18
+  cc:ver[T.yes]:seq[T.middle]                  b = -0.192 (SE = 0.256), z = -0.75, p = .454, OR = 0.83
+  cc:ver[T.yes]:seq[T.last]                    b = -0.335 (SE = 0.272), z = -1.23, p = .217, OR = 0.72
+  The cc:ver term is the manipulation effect on consolidation.
+
+--- Both round types: yes ~ choice-consistency x verification x round type ---
+  Intercept                                    b = -0.258 (SE = 0.055), z = -4.69, p < .001, OR = 0.77
+  ver[T.yes]                                   b = -0.152 (SE = 0.075), z = -2.04, p = .041, OR = 0.86
+  rt[T.odd]                                    b = -0.146 (SE = 0.081), z = -1.81, p = .070, OR = 0.86
+  ver[T.yes]:rt[T.odd]                         b = +0.222 (SE = 0.114), z = +1.95, p = .051, OR = 1.25
+  cc                                           b = +0.522 (SE = 0.070), z = +7.41, p < .001, OR = 1.68
+  cc:ver[T.yes]                                b = +0.277 (SE = 0.107), z = +2.58, p = .010, OR = 1.32
+  cc:rt[T.odd]                                 b = +0.148 (SE = 0.135), z = +1.09, p = .274, OR = 1.16
+  cc:ver[T.yes]:rt[T.odd]                      b = -0.303 (SE = 0.186), z = -1.63, p = .104, OR = 0.74
+  cc:ver[T.yes] is the verification effect on the consistent rounds;
+  cc:ver[T.yes]:rt[T.odd] is how much of it the odd round undoes.
+
+Saved -> /home/user/Claude-stuff/results/roundtype_consolidation.json
+Saved -> /home/user/Claude-stuff/data/processed/consolidation_by_roundtype.csv
+Saved -> /home/user/Claude-stuff/data/processed/consolidation_by_round.csv
