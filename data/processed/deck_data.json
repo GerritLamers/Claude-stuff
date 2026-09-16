@@ -1,0 +1,173 @@
+{
+ "family_labels": {
+  "srt_scale": "SR-T scale (5 items)",
+  "srt_end": "Final SR slider",
+  "srt_T0": "SR slider, baseline",
+  "srt_T1": "SR slider, after round 1",
+  "srt_T3": "SR slider, after round 3",
+  "srt_T5": "SR slider, after round 5",
+  "epistemic_trust": "Epistemic trust",
+  "relational_motivation": "Relational motivation"
+ },
+ "effect_labels": [
+  "d\u2032 mean",
+  "d\u2032 chosen",
+  "d\u2032 not-chosen"
+ ],
+ "effect_all5": [
+  0.221,
+  0.116,
+  0.132
+ ],
+ "effect_consistent": [
+  0.286,
+  0.174,
+  0.171
+ ],
+ "gaps": {
+  "yes": {
+   "consistent": 0.1971,
+   "odd": 0.1595
+  },
+  "no": {
+   "consistent": 0.1296,
+   "odd": 0.1655
+  },
+  "control": 0.1617
+ },
+ "position_matched": {
+  "yes": {
+   "1": {
+    "odd": 0.0595,
+    "consistent": 0.1825
+   },
+   "3": {
+    "odd": 0.2898,
+    "consistent": 0.1954
+   },
+   "5": {
+    "odd": 0.1696,
+    "consistent": 0.2126
+   }
+  },
+  "no": {
+   "1": {
+    "odd": 0.1276,
+    "consistent": 0.1591
+   },
+   "3": {
+    "odd": 0.1944,
+    "consistent": 0.1383
+   },
+   "5": {
+    "odd": 0.1722,
+    "consistent": 0.0971
+   }
+  }
+ },
+ "srt_fit": {
+  "grid": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "yes": {
+   "y": [
+    null,
+    0.23,
+    0.333,
+    0.436,
+    0.539,
+    0.643,
+    0.746
+   ],
+   "slope": 0.1031,
+   "p": 0.1188,
+   "rng": [
+    1.4,
+    7.0
+   ],
+   "n": 163
+  },
+  "no": {
+   "y": [
+    0.534,
+    0.429,
+    0.325,
+    0.22,
+    0.116,
+    null,
+    null
+   ],
+   "slope": -0.1044,
+   "p": 0.0336,
+   "rng": [
+    1.0,
+    5.4
+   ],
+   "n": 148
+  }
+ },
+ "family": [
+  {
+   "m": "srt_T3",
+   "b": 0.084,
+   "lo": -0.24,
+   "hi": 0.408,
+   "p": 0.6106
+  },
+  {
+   "m": "srt_T0",
+   "b": 0.088,
+   "lo": -0.139,
+   "hi": 0.314,
+   "p": 0.4479
+  },
+  {
+   "m": "relational_motivation",
+   "b": 0.091,
+   "lo": -0.161,
+   "hi": 0.343,
+   "p": 0.4767
+  },
+  {
+   "m": "srt_T1",
+   "b": 0.3,
+   "lo": -0.006,
+   "hi": 0.606,
+   "p": 0.0544
+  },
+  {
+   "m": "srt_T5",
+   "b": 0.32,
+   "lo": -0.043,
+   "hi": 0.683,
+   "p": 0.0834
+  },
+  {
+   "m": "srt_end",
+   "b": 0.477,
+   "lo": 0.096,
+   "hi": 0.857,
+   "p": 0.0142
+  },
+  {
+   "m": "epistemic_trust",
+   "b": 0.544,
+   "lo": 0.257,
+   "hi": 0.83,
+   "p": 0.0002
+  },
+  {
+   "m": "srt_scale",
+   "b": 0.575,
+   "lo": 0.141,
+   "hi": 1.01,
+   "p": 0.0097
+  }
+ ]
+}
