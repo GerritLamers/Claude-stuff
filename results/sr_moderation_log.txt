@@ -1,0 +1,251 @@
+
+==============================================================================
+A. THE MODERATOR: srt_scale (FIVE-ITEM SR-T, ADMINISTERED AT THE END)
+==============================================================================
+
+  Cronbach's alpha = 0.982 (n = 311 in the social conditions).
+
+  How far the manipulation moves each shared-reality measure:
+
+  measure                    M(yes)    M(no)       t         p       d   timing
+  srt_scale                    5.50     2.33   28.75    0.0000    3.29   post-manipulation <- primary
+  srt_end                     77.98    26.42   23.60    0.0000    2.71   post-manipulation
+  srt_T0                      56.50    55.91    0.21    0.8370    0.02   pre-manipulation
+  srt_T1                      57.29    44.74    3.67    0.0003    0.41   post-manipulation
+  srt_T3                      72.72    38.76   12.07    0.0000    1.38   post-manipulation
+  srt_T5                      79.24    29.86   21.52    0.0000    2.47   post-manipulation
+  epistemic_trust              5.44     3.62   14.27    0.0000    1.63   post-manipulation
+  relational_motivation        4.85     3.51    9.21    0.0000    1.05   post-manipulation
+
+  r(verification, srt_scale) = 0.855. See the module docstring for what
+  that does and does not permit; the within-arm slopes reported throughout are the part
+  of each interaction that stays interpretable.
+
+  Shared-reality items were not administered in the informational conditions
+  (non-missing values across all eight measures: 0). Those participants were
+  verified by a performance test rather than by Alex, so 'on the same page with
+  Alex' has no referent, and no informational comparison is reported below.
+
+==============================================================================
+B. PRIMARY: srt_scale x VERIFICATION ON CONSOLIDATION (FOUR CONSISTENT ROUNDS)
+==============================================================================
+
+  Social conditions. Model: dv ~ verification x srt_scale + sequence,
+  verification effect-coded +/- 0.5, srt_scale grand-mean centred.
+
+  DV = dprime_mean, consistent rounds
+    interaction  b = +0.2150 (SE = 0.0826), t(305) = +2.60, p = .010, 95% CI [+0.0525, +0.3775]
+    slope | verification = yes  b = +0.1031 (SE = 0.0657), p = .119, r(161) = +0.123
+    slope | verification = no   b = -0.1044 (SE = 0.0487), p = .034, r(146) = -0.175
+
+  DV = gap, consistent rounds
+    interaction  b = +0.0644 (SE = 0.0279), t(305) = +2.31, p = .022, 95% CI [+0.0095, +0.1192]
+    slope | verification = yes  b = +0.0255 (SE = 0.0223), p = .253, r(161) = +0.090
+    slope | verification = no   b = -0.0358 (SE = 0.0164), p = .031, r(146) = -0.178
+
+
+--- Standardised effect and sensitivity ---
+  DV = dprime_mean
+    standardised interaction beta = +0.5753 [+0.1406, +1.0100], partial r = +0.147
+    with n = 311, 80% power detects partial r >= 0.159; the observed effect is below that floor.
+  DV = gap
+    standardised interaction beta = +0.5103 [+0.0751, +0.9455], partial r = +0.131
+    with n = 311, 80% power detects partial r >= 0.159; the observed effect is below that floor.
+
+--- Johnson-Neyman region for the verification effect across srt_scale ---
+  Caveat: a JN region can appear even with a flat interaction, because the
+  simple effect it tracks is dominated by the verification main effect.
+  dprime_mean: boundaries at srt_scale = -1.87 and 4.39 (observed range
+    [1.00, 7.00], M = 3.99); 0.0% of participants below the lower bound, 51.4% above the upper.
+  gap: boundaries at srt_scale = -9.96 and 4.18 (observed range
+    [1.00, 7.00], M = 3.99); 0.0% of participants below the lower bound, 52.7% above the upper.
+
+--- Trial-level check (GEE logistic, clustered on participant) ---
+  Consolidation appears here as the choice-consistency slope (cc), so the
+  moderation term is cc x verification x srt_scale.
+
+--- moderator = srt_scale (standardised) ---
+  Intercept                          b = +0.0030 (SE = 0.0893), z = +0.03, p = .973
+  ver[T.yes]                         b = -0.4298 (SE = 0.1729), z = -2.49, p = .013
+  cc                                 b = +0.2816 (SE = 0.1113), z = +2.53, p = .011
+  cc:ver[T.yes]                      b = +0.3595 (SE = 0.2188), z = +1.64, p = .100
+  mod_c                              b = +0.2927 (SE = 0.0848), z = +3.45, p < .001
+  ver[T.yes]:mod_c                   b = -0.2728 (SE = 0.1782), z = -1.53, p = .126
+  cc:mod_c                           b = -0.2690 (SE = 0.1120), z = -2.40, p = .016
+  cc:ver[T.yes]:mod_c                b = +0.4636 (SE = 0.2255), z = +2.06, p = .040
+
+--- moderator = srt_T0 (standardised) ---
+  Intercept                          b = -0.2577 (SE = 0.0541), z = -4.77, p < .001
+  ver[T.yes]                         b = -0.1537 (SE = 0.0739), z = -2.08, p = .037
+  cc                                 b = +0.5214 (SE = 0.0697), z = +7.48, p < .001
+  cc:ver[T.yes]                      b = +0.2780 (SE = 0.1069), z = +2.60, p = .009
+  mod_c                              b = +0.1478 (SE = 0.0617), z = +2.40, p = .017
+  ver[T.yes]:mod_c                   b = -0.0962 (SE = 0.0799), z = -1.20, p = .228
+  cc:mod_c                           b = -0.1213 (SE = 0.0704), z = -1.72, p = .085
+  cc:ver[T.yes]:mod_c                b = +0.1165 (SE = 0.1003), z = +1.16, p = .245
+
+==============================================================================
+C. THE SAME MODERATION ON THE INCONSISTENT (ODD) ROUND
+==============================================================================
+
+  The odd round delivered the opposite treatment to the assigned one, and
+  Section B of run_roundtype_consolidation.py showed the verification effect
+  is absent there. If srt_scale moderates that effect, the moderation should
+  be absent on the odd round too.
+
+  DV = dprime_mean, odd round
+    interaction  b = +0.0542 (SE = 0.0822), t(305) = +0.66, p = .510, 95% CI [-0.1076, +0.2160]
+    slope | verification = yes  b = -0.0349 (SE = 0.0601), p = .562, r(161) = -0.046
+    slope | verification = no   b = -0.1149 (SE = 0.0553), p = .039, r(146) = -0.170
+
+  DV = gap, odd round
+    interaction  b = +0.0280 (SE = 0.0425), t(305) = +0.66, p = .510, 95% CI [-0.0556, +0.1116]
+    slope | verification = yes  b = -0.0181 (SE = 0.0310), p = .562, r(161) = -0.046
+    slope | verification = no   b = -0.0594 (SE = 0.0286), p = .039, r(146) = -0.170
+
+
+--- Moderation of the within-participant shift, gap(odd) - gap(consistent) ---
+  moderator = srt_scale
+    interaction  b = -0.0363 (SE = 0.0477), t(305) = -0.76, p = .446, 95% CI [-0.1301, +0.0574]
+    slope | verification = yes  b = -0.0436 (SE = 0.0356), p = .222, r(161) = -0.096
+    slope | verification = no   b = -0.0236 (SE = 0.0316), p = .456, r(146) = -0.062
+
+==============================================================================
+D. THE NO-FEEDBACK CONTROL ARM
+==============================================================================
+
+  Condition 9 received no partner feedback, so nothing was manipulated and the
+  srt_scale/consolidation association can be read straight off, free of any
+  post-treatment concern. All five of its rounds are untreated (n = 64).
+
+  dprime_mean  ~ srt_scale                r(62) = +0.183 [-0.066, +0.410], p = .148, p_holm = 1.000 <- primary
+  dprime_mean  ~ srt_end                  r(62) = +0.183 [-0.066, +0.410], p = .148, p_holm = 1.000
+  dprime_mean  ~ srt_T0                   r(62) = +0.071 [-0.178, +0.312], p = .575, p_holm = 1.000
+  dprime_mean  ~ srt_T1                   r(62) = +0.063 [-0.185, +0.305], p = .618, p_holm = 1.000
+  dprime_mean  ~ srt_T3                   r(62) = +0.063 [-0.186, +0.304], p = .623, p_holm = 1.000
+  dprime_mean  ~ srt_T5                   r(62) = +0.135 [-0.115, +0.368], p = .289, p_holm = 1.000
+  dprime_mean  ~ epistemic_trust          r(62) = -0.028 [-0.272, +0.219], p = .827, p_holm = 1.000
+  dprime_mean  ~ relational_motivation    r(62) = -0.085 [-0.324, +0.164], p = .503, p_holm = 1.000
+  gap          ~ srt_scale                r(62) = +0.153 [-0.096, +0.384], p = .227, p_holm = 1.000 <- primary
+  gap          ~ srt_end                  r(62) = +0.164 [-0.085, +0.394], p = .194, p_holm = 1.000
+  gap          ~ srt_T0                   r(62) = +0.087 [-0.162, +0.326], p = .492, p_holm = 1.000
+  gap          ~ srt_T1                   r(62) = +0.085 [-0.164, +0.324], p = .503, p_holm = 1.000
+  gap          ~ srt_T3                   r(62) = +0.085 [-0.165, +0.324], p = .506, p_holm = 1.000
+  gap          ~ srt_T5                   r(62) = +0.151 [-0.098, +0.383], p = .232, p_holm = 1.000
+  gap          ~ epistemic_trust          r(62) = -0.080 [-0.320, +0.169], p = .528, p_holm = 1.000
+  gap          ~ relational_motivation    r(62) = -0.126 [-0.360, +0.124], p = .322, p_holm = 1.000
+
+==============================================================================
+E. THE OTHER SHARED-REALITY MEASURES
+==============================================================================
+
+  Run so the primary result can be placed in its family rather than read
+  alone. DV = dprime_mean on the four consistent rounds; Holm-adjusted across
+  all eight measures.
+
+  measure                   r(ver, mod)   VIF ver   VIF mod   VIF int
+  srt_scale                       0.855      3.74      6.61      4.28
+  srt_end                         0.805      2.90      4.71      3.40
+  srt_T0                          0.012      1.00      2.28      2.28
+  srt_T1                          0.203      1.04      2.45      2.39
+  srt_T3                          0.570      1.49      2.56      2.18
+  srt_T5                          0.778      2.58      4.18      3.11
+  epistemic_trust                 0.633      1.67      2.98      2.40
+  relational_motivation           0.466      1.28      2.41      2.14
+
+  moderator = srt_scale
+    interaction  b = +0.2150 (SE = 0.0826), t(305) = +2.60, p = .010, 95% CI [+0.0525, +0.3775]
+    slope | verification = yes  b = +0.1031 (SE = 0.0657), p = .119, r(161) = +0.123
+    slope | verification = no   b = -0.1044 (SE = 0.0487), p = .034, r(146) = -0.175
+
+  moderator = srt_end
+    interaction  b = +0.0103 (SE = 0.0042), t(305) = +2.47, p = .014, 95% CI [+0.0021, +0.0186]
+    slope | verification = yes  b = +0.0041 (SE = 0.0035), p = .243, r(161) = +0.092
+    slope | verification = no   b = -0.0064 (SE = 0.0024), p = .008, r(146) = -0.219
+
+  moderator = srt_T0
+    interaction  b = +0.0024 (SE = 0.0031), t(305) = +0.76, p = .448, 95% CI [-0.0038, +0.0085]
+    slope | verification = yes  b = -0.0001 (SE = 0.0022), p = .972, r(161) = -0.003
+    slope | verification = no   b = -0.0028 (SE = 0.0021), p = .181, r(146) = -0.110
+
+  moderator = srt_T1
+    interaction  b = +0.0067 (SE = 0.0035), t(305) = +1.93, p = .054, 95% CI [-0.0001, +0.0136]
+    slope | verification = yes  b = -0.0010 (SE = 0.0018), p = .590, r(161) = -0.043
+    slope | verification = no   b = -0.0044 (SE = 0.0018), p = .014, r(146) = -0.202
+
+  moderator = srt_T3
+    interaction  b = +0.0020 (SE = 0.0038), t(305) = +0.51, p = .611, 95% CI [-0.0056, +0.0095]
+    slope | verification = yes  b = -0.0005 (SE = 0.0026), p = .854, r(161) = -0.015
+    slope | verification = no   b = -0.0033 (SE = 0.0019), p = .086, r(146) = -0.142
+
+  moderator = srt_T5
+    interaction  b = +0.0070 (SE = 0.0040), t(305) = +1.74, p = .083, 95% CI [-0.0009, +0.0149]
+    slope | verification = yes  b = -0.0002 (SE = 0.0034), p = .948, r(161) = -0.005
+    slope | verification = no   b = -0.0071 (SE = 0.0022), p = .002, r(146) = -0.256
+
+  moderator = epistemic_trust
+    interaction  b = +0.2616 (SE = 0.0701), t(305) = +3.73, p < .001, 95% CI [+0.1237, +0.3995]
+    slope | verification = yes  b = +0.0811 (SE = 0.0566), p = .154, r(161) = +0.112
+    slope | verification = no   b = -0.1724 (SE = 0.0403), p < .001, r(146) = -0.334
+
+  moderator = relational_motivation
+    interaction  b = +0.0440 (SE = 0.0617), t(305) = +0.71, p = .477, 95% CI [-0.0775, +0.1654]
+    slope | verification = yes  b = -0.0281 (SE = 0.0482), p = .561, r(161) = -0.046
+    slope | verification = no   b = -0.0708 (SE = 0.0380), p = .064, r(146) = -0.152
+
+  Holm-adjusted interaction p-values:
+    srt_scale                b = +0.2150, p = .010, p_holm = 0.068  <- primary
+    srt_end                  b = +0.0103, p = .014, p_holm = 0.085
+    srt_T0                   b = +0.0024, p = .448, p_holm = 1.000
+    srt_T1                   b = +0.0067, p = .054, p_holm = 0.272
+    srt_T3                   b = +0.0020, p = .611, p_holm = 1.000
+    srt_T5                   b = +0.0070, p = .083, p_holm = 0.333
+    epistemic_trust          b = +0.2616, p < .001, p_holm = 0.002
+    relational_motivation    b = +0.0440, p = .477, p_holm = 1.000
+
+--- Same family, DV = the within-participant shift gap(odd) - gap(consistent) ---
+    srt_scale                b = -0.03634, p = .446, p_holm = 1.000  <- primary
+    srt_end                  b = -0.00502, p = .038, p_holm = 0.264
+    srt_T0                   b = -0.00227, p = .203, p_holm = 1.000
+    srt_T1                   b = -0.00286, p = .157, p_holm = 0.944
+    srt_T3                   b = -0.00183, p = .404, p_holm = 1.000
+    srt_T5                   b = -0.00180, p = .440, p_holm = 1.000
+    epistemic_trust          b = -0.09084, p = .027, p_holm = 0.216
+    relational_motivation    b = -0.00047, p = .990, p_holm = 1.000
+
+==============================================================================
+F. MEDIATION, THE OTHER READING OF A POST-TASK MEASURE
+==============================================================================
+
+  If shared reality carries the verification effect rather than conditioning
+  it, the question is mediation. Re-run on consolidation scored from the four
+  consistent rounds (the published version used all five).
+
+  mediator = srt_scale
+    a (ver -> srt_scale) = +3.172, p < .001;  b (srt_scale -> dprime_mean | ver) = -0.0138, p = .734
+    c (total) = +0.1970, p = .012;  c' (direct) = +0.2408, p = .111
+    indirect ab = -0.0439, bootstrap 95% CI [-0.3358, +0.2394] (5000 resamples)
+
+  mediator = srt_end
+    a (ver -> srt_end) = +51.557, p < .001;  b (srt_end -> dprime_mean | ver) = -0.0022, p = .278
+    c (total) = +0.1970, p = .012;  c' (direct) = +0.3123, p = .018
+    indirect ab = -0.1153, bootstrap 95% CI [-0.2990, +0.0851] (5000 resamples)
+
+  mediator = epistemic_trust
+    a (ver -> epistemic_trust) = +1.825, p < .001;  b (epistemic_trust -> dprime_mean | ver) = -0.0610, p = .081
+    c (total) = +0.1970, p = .012;  c' (direct) = +0.3083, p = .002
+    indirect ab = -0.1113, bootstrap 95% CI [-0.2729, +0.0421] (5000 resamples)
+
+  mediator = relational_motivation
+    a (ver -> relational_motivation) = +1.341, p < .001;  b (relational_motivation -> dprime_mean | ver) = -0.0508, p = .098
+    c (total) = +0.1970, p = .012;  c' (direct) = +0.2651, p = .003
+    indirect ab = -0.0681, bootstrap 95% CI [-0.1600, +0.0255] (5000 resamples)
+
+
+--- For comparison: the same mediation on the diluted all-five-round DV ---
+  mediator = srt_scale
+    a (ver -> srt_scale) = +3.172, p < .001;  b (srt_scale -> dprime_mean | ver) = -0.0318, p = .403
+    c (total) = +0.1418, p = .053;  c' (direct) = +0.2427, p = .086
+    indirect ab = -0.1009, bootstrap 95% CI [-0.3907, +0.1684] (5000 resamples)
+
+Saved -> /home/user/Claude-stuff/results/sr_moderation.json
