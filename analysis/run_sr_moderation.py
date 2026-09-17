@@ -254,7 +254,10 @@ def bootstrap_mediation(d: pd.DataFrame, dv: str, med: str, seed: int = 20260916
     print(f"    indirect ab = {a * b:+.4f}, bootstrap 95% CI [{lo:+.4f}, {hi:+.4f}] "
           f"({len(boot)} resamples)")
     return dict(dv=dv, mediator=med, n=int(n), a=float(a), b=float(b),
-                c=float(c_model.params["ver_i"]), c_prime=float(b_model.params["ver_i"]),
+                p_a=float(a_model.pvalues["ver_i"]), p_b=float(b_model.pvalues[med]),
+                c=float(c_model.params["ver_i"]), p_c=float(c_model.pvalues["ver_i"]),
+                c_prime=float(b_model.params["ver_i"]),
+                p_c_prime=float(b_model.pvalues["ver_i"]),
                 ab=float(a * b), ci_low=float(lo), ci_high=float(hi))
 
 
