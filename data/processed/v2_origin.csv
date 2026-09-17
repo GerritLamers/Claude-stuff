@@ -1,0 +1,483 @@
+response_id,verification,ver_source,sequence,nickname,form,uk_marker,us_marker,provenance,n_british,n_american,register,british_tokens,american_tokens,origin_indicator
+R_32zKA8RFQTSoRvb,yes,informational,middle,Jen,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8Pkib2hLrWLK96j,no,social,middle,Lozza,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_5e8y7ZS5llmBBUH,no,social,middle,Kira,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3MSyoTRyfBF4yDS,yes,social,middle,ae,initials,,,,0,0,no diagnostic token,,,undetermined
+R_82XCeGf2abFKLdq,no,social,middle,Carol,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8LpWmjLhkDBfkcF,control,none,none,Luna,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1qWDeqUws1Rdd4T,no,social,last,A,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1OQ39Nn3BozbnkK,control,none,none,holly,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5KkzxsboCxC7frf,yes,informational,middle,mingus,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8H1zU1lKB9WZgyW,no,social,middle,maisie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1O0q71mrQwuoRLb,no,informational,middle,David,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1dmDwbC8LO6TXv1,yes,informational,middle,G,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2F3OU65aBCOjlmV,no,social,middle,Me,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2QFyCVElSsAVAfy,yes,social,last,Jay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2zCLL6ZPM3VuhFo,yes,social,first,Ed,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7BzWFwbtcXI7tKS,yes,social,last,Kristy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2pnzZMrgfGWKh8T,yes,social,middle,J,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5EsN1gug6A2fV2r,control,none,none,A,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3j7fvqRlbqf4SIl,no,informational,middle,cat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8qBDUkSw8uWgRfA,control,none,none,Tills,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_6ojM6VZz6hNcl7b,yes,social,last,Nat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8SvOGU16ycONcOL,yes,social,middle,katp,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2uTI5PAGvT5h9nM,no,social,middle,dan,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2mOzNEAdcknVOxN,yes,social,first,karonzo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2E0uSfAJiAZVqJs,no,social,last,njg,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8fFOYLacKrbC0RH,control,none,none,iamme,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_1KuLtMj4KyW2RiQ,no,social,middle,Tina,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6ysgJgpR5SKoDu2,control,none,none,mojo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8fT2C7LsgKhH6yp,no,social,first,jms,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5SULCsvPZxmm2dz,yes,social,first,Luna,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2TRwXLSMew9Qzeu,yes,social,first,Eren,personal name / hypocoristic,,,turkish_arabic,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_2YPA6G4YnmbOapw,yes,informational,middle,nathan,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_9exSMefXhASqajf,control,none,none,Lilian,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8G3avYrCq6qZSXT,no,social,middle,John,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2HvlwsCTZMWzNEc,no,social,first,CH,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8LLPfyVpdCThJZZ,yes,social,last,one,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5jIZTcuiwlzoZos,yes,social,first,Liz,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2e7QqFR0xZhbgt3,no,social,middle,Arlow,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5tghTaCH5R4QoXT,no,informational,middle,T.K.,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2FKBiKddCYDoMu0,yes,social,middle,nix,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3EgNowGI70hu5E3,yes,informational,middle,e,initials,,,,0,0,no diagnostic token,,,undetermined
+R_25XZPjEGNAFMBpJ,yes,social,last,Elle,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8mxcByDNhdh8SYK,no,social,first,Caz,initials,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_2q7rReq1zVmLUx3,no,informational,middle,Ni,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8qEOBJQzQ3STTrT,no,social,last,pol,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1RV21dX3rnP8yQu,no,social,middle,R,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2e9l8BeczOZ9uku,yes,informational,middle,Ralf,personal name / hypocoristic,,,germanic_nordic,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_1OfflhNTjnLcX0T,no,informational,middle,Colette,personal name / hypocoristic,,,francophone,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_3IyJD6pMz9lerpx,yes,informational,middle,Gina,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3CKr5muOdR5EMHE,no,informational,middle,minister,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_9rwspYBJhzQLUkX,yes,informational,middle,Dogg,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6Pjvq3keY10EDb3,yes,social,middle,Watermelon,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_3xK4O3OnZY4MTxM,yes,informational,middle,MM,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8iCjCyVrGbd5if2,no,informational,middle,Zard,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2LDKtXYSHgaFtJL,control,none,none,fred,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6ls4OhVlA6I3dRL,control,none,none,Bre,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2nMY03c6ztJfnJ6,yes,social,first,Saf,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3mjUYlmW8DzxkEd,no,social,middle,Gaben,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2PiZdVOlDYDsQqX,no,social,last,PugQueen,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3gk3UFkRMGN1Qv7,yes,social,first,blue_tiger,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_7pm0qXxFsA9CX1n,no,social,last,beary,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3E7crSMR2zlZC2w,control,none,none,5ff2340d15b59b69aa31acaa,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_7LhejCWYRE2d0p4,yes,informational,middle,berry,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_3tFWG4DHgCNpZYt,no,informational,middle,Kay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_62lxnM6TlhYWaLy,yes,social,last,Ace,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6PaEpBGZKlYCK0F,no,informational,middle,Sierra,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7VlRGI187SNLQR6,yes,social,middle,ks,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6DRXkaWoRZa2EcW,no,social,last,lola,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3GBxBjf3RnA6YLQ,yes,social,middle,Jay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8LhZbAgc41ZBlqc,no,social,last,snoopy,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_7v2sim5iUVHS1lp,yes,informational,middle,Kiki,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2ILF1tCfWRc1cDU,no,social,middle,Ru,initials,,,,0,0,no diagnostic token,,,undetermined
+R_341b07xL7kPh8ou,yes,social,last,AB,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3rwXMLQ0ByYIv11,no,social,last,T,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2cR3eeoaV2gVLvH,yes,social,last,RainbowBrite0703,alphanumeric handle,,reference to US-specific popular culture,,0,0,no diagnostic token,,,North American
+R_8kwMSSNDf7M1RqF,control,none,none,ak,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2foaghDKKI3o8kV,yes,social,first,EJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_82LJBDuB3ezr67m,yes,social,last,Lando Florist,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8HZhX50GJsOU6kr,no,informational,middle,peach,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_7rqDJDD4SPSM4PT,yes,social,middle,KM,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6ir5jPfr5CgSEZP,no,informational,middle,Jewl,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7FzWfxYMLAqT1Jh,no,social,last,Cas,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3VhbPnxAOabV7Tb,yes,social,middle,KittyK,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7isvhIaCSBl7GBq,yes,social,middle,honey,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_60eCAJfQRU39s2U,no,informational,middle,Eva,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6IewbvtiHb3QhuF,no,social,first,KB,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2pQSUqJ5TjDKMEd,yes,social,first,cat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_61HhMo6QJc0zhQa,no,informational,middle,Zed,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6w7hrlJNnwVnDLl,control,none,none,Kia,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6nwmSjEYGkhbIFf,yes,social,first,Jess,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7IYqHjV9KT4ia5m,no,social,first,Tom,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3uf4ry0JKSGB7Al,yes,informational,middle,Sunshine,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2D6ntcROs3vVPaQ,yes,social,first,WuJoe,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_72T0wrfgrnboouJ,yes,informational,middle,JuTheeParticipant,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8zqfZ83xAG5P8eQ,no,informational,middle,Nikita,personal name / hypocoristic,,,slavic,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_2qfn2y1i3SgMwwO,yes,social,middle,Aimee,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1M4dW6AY5wjHNHf,yes,social,last,SNK,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8Aujlf8w0Bswm0F,no,social,last,cas,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6zOTVNeHH5Anzpn,control,none,none,Archer,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_525fdsY4apCzbsA,yes,informational,middle,jake,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_62xKIlkRcp90Ddm,control,none,none,Kaydub,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6WEbjRWmaYYtApH,no,social,middle,Malcom,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5Lir5b5SmylDZGL,yes,informational,middle,Doc,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2kFwbqgwnEUD3iu,no,informational,middle,John,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1RisdR3tNBM9ZjX,yes,social,first,SparkyMac,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_50qoDKWHag1dBza,no,social,first,Billy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2OVC7x5CjlMELWV,no,social,middle,s,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2n6qkp4QWYrv8u7,control,none,none,CC,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5kUytuQXNmXr2rT,no,social,first,Kay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8gdNuBzoPmzVk3c,no,social,middle,onechubbycub,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8rG5oQL62e7LDB2,control,none,none,Suzie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1UVXmEf6LqHxlO9,control,none,none,nikki,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7GcjkBNDciyQQcF,control,none,none,KY,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5pQ3aMKPDJz8xax,yes,social,first,Chris,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2C91SGvKv5c8BT0,yes,informational,middle,Bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8xzV8SwDXUbyCoK,yes,social,first,Kilmouski,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_22a3hlpSALjrbqP,yes,social,middle,Dave,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2ml4fvE3mdQpHgX,yes,social,middle,Lillo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7BaGFFRaRK9py3l,no,social,last,Kitten7,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_7DYa8Pm9I594izp,no,social,last,Vixie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_67sjp0UcZ8ydm5r,no,social,first,A,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3rUsdnWv3i0bOQj,yes,informational,middle,Yam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2FrkGLS8I4Gwk0T,yes,informational,middle,Phi,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8f0NcKvr5Ie9tA6,no,informational,middle,BC,initials,,,,1,0,British,behaviour,,British/Irish
+R_69p16ze6fmKO0BM,no,social,first,ET,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3MzIrKtx567xSTK,yes,informational,middle,JC,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5O6U2exFFCHQLjE,control,none,none,KingCoolGuy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3ojFI8noe3nBIat,no,social,first,rk,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2CrTNsP40L6fLrU,control,none,none,Xan,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3nfaDEtITuLDuaI,yes,informational,middle,Brownie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3LjpqHHiSkcSdm9,yes,social,first,jj,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1nW9LgPnWJWoW4Z,control,none,none,Angel,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7qDLIk2JCmazLo1,no,social,first,Beabea,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6f7wAArmRsKnwad,yes,social,middle,Wires,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_7w04iAWF9oH9zAR,yes,social,middle,KindaMad,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7YEceAlRPx5hL23,no,social,first,Lana,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3q8Mc1g5lEkwpwV,no,informational,middle,honey,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_9dS0nBe3W3c5kNX,yes,informational,middle,rabbit,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2fl7Ey14McCS17A,no,social,first,JT,initials,,,,0,0,no diagnostic token,,,undetermined
+R_30Voz6D2AaClMRl,no,social,middle,Morgy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7VIvBf1KK0ChMfL,no,informational,middle,chris,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6KrPXgA4gFWeeVu,yes,social,last,Fairy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8DIlgtprONAfDRO,control,none,none,Mac,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5icAZ11eWpYglrz,yes,social,last,Lorr,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7aVuQ2Tz6wl5pxK,no,social,first,kf,initials,,,,0,0,no diagnostic token,,,undetermined
+R_52mkBeHaUwpcv6A,yes,informational,middle,Ash,initials,,,,0,0,no diagnostic token,,,undetermined
+R_741cpJDoONzhpm8,no,social,middle,hedi,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7GBTgMCcmfNRDyP,yes,social,last,Smith,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2AHygasergWrr4m,yes,social,last,Bucky,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2GffMs7UjxfyPm1,yes,social,last,A,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3TRvT539d2rp4Lw,control,none,none,Starry,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_7fIDIXco7pZY5xe,no,informational,middle,zion,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3pXqqlzYZwWP148,no,social,last,CrocHunter,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6q1zhGU413ut7nr,control,none,none,g,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8G0qyg7vR7UKG9z,yes,social,first,Maya,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3dGwG7RBwVnYIIt,no,social,middle,Ayden,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6lEaMaTgCyNJdM4,no,social,last,Jack,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8lFC7wM8IIb4TxV,yes,social,first,Woof,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_6M3usgGaexxjoV4,no,social,first,Hani,personal name / hypocoristic,,,turkish_arabic,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_8k2fw9GLWIHlY4N,yes,social,first,august,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8M4bxl3uKvaYHYd,no,social,middle,Harv,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1sSJemi45ULLTer,no,social,last,Bea,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6MEfyoZW72tMkc2,no,informational,middle,mbones,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_224mJmPn4qRiBVs,yes,informational,middle,Seven,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_8C3G7rim4DdZqQI,control,none,none,DZ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_36kTrYCDqAEVawR,no,social,first,zaza,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1VDA6qTpK6OzMeR,yes,informational,middle,Tee,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1PYrEyZsJ3UmivJ,yes,informational,middle,Brit,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_32RJ1LPIHfYLf95,yes,social,first,Bear,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_4amG1qQm8I46ZOw,yes,social,middle,NB,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1DMBeuCftrT28N2,no,social,first,gardener,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_2eWOb7EKztGVg1N,control,none,none,mac,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6dZ8PxKwKznoAvw,no,informational,middle,Gloria,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_61HBQX3R6BEwkJd,yes,social,middle,Giggles,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5OdiRrGPh0XmIJE,yes,social,first,Jo,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8mqKWCKA3FvLjpL,control,none,none,lily,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2wsoHfNr6QfmJpv,no,social,first,mel,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1rNFrxEbBVcq0fP,yes,social,first,Carlie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_83IT4IuGASCrzSV,no,social,middle,jess,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8R3QTew9h63Pa74,yes,social,first,sn,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2XnXIriCizddT1m,no,social,first,GrayDino,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3zzFNdB2uhoJD2h,no,social,last,MC,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3dT7IPe0yLvwKL6,yes,social,last,John,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5hkZ6S36hUG5quZ,no,social,first,Buddy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_63Eha7eneE70jL5,no,social,middle,mo,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1SH6NS2HdyJD1Fh,yes,social,first,Adge,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_22ArER961ou1ylr,yes,social,last,Lex,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5tEUBh3wQLDveHz,no,social,middle,Panda,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2z78mWmV2LhOqi1,no,informational,middle,ew,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8mhrgzjuu0ahDse,yes,social,first,Jacko,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_2fDKxDv4L2FSyY6,no,social,last,Nick,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1UaobAap6SbtGsF,yes,social,middle,Lee,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6oQZcsY6IKxpX0J,yes,social,first,Guille,personal name / hypocoristic,,,iberian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_8zkzubjb6JCzCqb,no,social,last,R,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2wyLHG4Igr9Gj13,yes,social,first,Iqqy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5Okn011JUV7POky,no,social,last,Kitty2021,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_2fZ9PHXK1AkXlHZ,no,informational,middle,Nigel,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7fcSiEZsIW9H84j,yes,informational,middle,JB99,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_239T0gcrvCuSmC0,no,social,first,Lisa,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2irdfRLtQGNi7QJ,no,social,last,zarazu,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5ogKk9Ij4eqGggB,control,none,none,donna,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1fcBDDmxfwQVRAx,no,social,first,Fall,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6VOgthEUgIh9AfD,no,social,middle,Jen,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8MMUvlWM8KmeTMs,no,informational,middle,Hogrob,personal name / hypocoristic,,,,1,0,British,sceptical,,British/Irish
+R_4ZOoGomqi7RUqjX,yes,informational,middle,bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8NXtZZAR6uQr2Gd,no,informational,middle,KAYO,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6eh7qeNq6KzEDIm,control,none,none,at,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6eKST9he7LkeZB5,yes,informational,middle,L,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5CJ9CVZ2fyw5koL,yes,social,last,Ena,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8Obj0gvzRBWSXjb,yes,social,last,mini,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2QlKgQluMXjWRhN,no,social,last,hids,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8WTfB5PVj0i7TeV,no,social,middle,Leah,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3EohtWmcigiQm9h,yes,social,middle,T,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1r0ylgqC8FHaagK,yes,informational,middle,Rick,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2X8OTn8iKbUU5zP,no,informational,middle,Peck,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7dSrcrFbVKuD3RC,control,none,none,Johnny,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_17qhfHJ23JcusBM,yes,social,first,Ali,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2PNcJ1KkFnNt30I,no,social,middle,Maggies,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2CVCtej0veuQgJw,yes,informational,middle,Coopers mum,personal name / hypocoristic,British kinship term,,,0,0,no diagnostic token,,,British/Irish
+R_8n2gH49Y5SYUvtx,no,social,first,Muskrat,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2w5ot8pFXnUKAzk,yes,social,first,sarah,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2imN9iSdCLUYtWS,no,informational,middle,J,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2PdEEaYvLteHAc7,yes,social,last,Polly,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_20otkHX1YYg5pmh,no,social,last,Sunny,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_22seaSmitAP4yNT,yes,social,first,Dom,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8WSteELecvJXRvP,yes,informational,middle,Jax,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6OQMYRn67wPVpS1,control,none,none,CL,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2qCGDZvQrIQVMK5,yes,social,last,pip,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7Cj5l7XwlZzXp4h,yes,social,last,NOgirl22,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_8WwEyeENp7brsJt,no,social,middle,nameless,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_7AYjYLS5jmHBZ4T,yes,social,last,JL,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6cw17kP94YjkPBI,yes,social,first,J,initials,,,,0,1,American,,spelled,North American
+R_8uERMTRXHYzGRsW,yes,social,first,bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2cvlZ47p8mFqHiU,yes,informational,middle,Rider,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1NFiP2QhDV5y0zE,yes,informational,middle,violet,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_8IYKQzijhnvROBk,no,social,last,Essy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8kFUt61AF4LW5Ut,no,informational,middle,MJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1MekFIUJTVE7N61,yes,social,middle,bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1j8oEDmRp9DgNhR,yes,social,last,BobbyLIght,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3Cw3vvkH9VBooSR,yes,informational,middle,Kelly,personal name / hypocoristic,,,,0,1,American,,humorous,North American
+R_5NQgn6T0pDGEsSW,yes,social,first,Labec,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6chLnR9EARtu98W,yes,social,last,jj,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8G7DYeXa25w54zr,yes,social,last,Themis,personal name / hypocoristic,,,greek,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_22LYkUdFIcqMIkV,control,none,none,bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6RCZF9fekZzF0CB,control,none,none,bw,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6pX2EJit6XdOhLW,no,social,middle,Buddy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_62gceCsudkgOiKI,control,none,none,Sam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2feftV5mEKsdk15,no,social,first,Sammy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3dfPUKEN1wq1IKV,yes,social,first,fern,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_8eOxIHEEO30S7S7,yes,social,middle,yoohoo12,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_6sceQZHmO6ptvxV,no,informational,middle,Missy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8AJH46j3xgxehFf,yes,social,last,Sparrow,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_6qZZuHHIdLHjHaf,yes,informational,middle,Harrold,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8YLByssOoy1q3Ys,yes,informational,middle,Rob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2gIkxNLIZz8yU1P,no,informational,middle,Ace,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7JLyIqfmaUc7fSC,yes,informational,middle,jake,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6bJAPOTmwOvgwL9,yes,social,last,je,initials,,,,0,0,no diagnostic token,,,undetermined
+R_815Fer0YBWGJ5N1,no,social,first,Miss K,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8L57wV3wLRObUqn,yes,informational,middle,ChiChi,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8Q5eLxjTjhg5WnR,no,social,first,Partner,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_3GvP16qBF7vWTIY,no,social,last,Ellis,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5Ei5quOyPI0pFap,no,social,last,DateMike,personal name / hypocoristic,,reference to US-specific popular culture,,0,0,no diagnostic token,,,North American
+R_5JK2N3cxGoUzvIY,yes,informational,middle,Jane,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3q2tyuBP2BNgBsp,no,social,first,N,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2MS1WcV04RjI10x,control,none,none,Lindylou,personal name / hypocoristic,British rhyming nickname,,,0,0,no diagnostic token,,,British/Irish
+R_2uOt5Y5jy3kv4f7,yes,social,first,kitkat,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_62Eq2cD2tsnwECv,control,none,none,Alka,personal name / hypocoristic,,,south_asian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_3Gnf7lRXOyR3Xjz,no,social,first,AL,initials,,,,0,0,no diagnostic token,,,undetermined
+R_24WxccMjho8y6CB,yes,informational,middle,Dave,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2j8z9hJHd1yLsop,no,social,first,Quad,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6TMLdw2XbXPrDfg,yes,social,middle,Mimi,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8JVMaGsm2ntVVg1,no,social,middle,CTB,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2rvpxsbR26SJly0,yes,informational,middle,martin,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_28S6RMHQ03J95Ol,control,none,none,MM,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8iKMsQnuyZKU7Dj,yes,social,middle,Denzel,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8nf1jMs2WV8tYSv,no,informational,middle,xyz,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6vY9KTJbIniwsE1,yes,social,middle,Brady,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1KVBRMaDHyRgR0s,control,none,none,Erin,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3NK7xiOST691f18,no,informational,middle,Botman21,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_6ar8Fs3yvNBbXPI,no,social,last,Driver619,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_2Lbelgi2QEYCe5J,yes,social,middle,sun,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3YzSvoA6lYuC9NL,no,social,last,ki,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7AKolgnjL1O4f0O,yes,social,middle,Chris,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_63pUen9oInZmp45,no,social,middle,Sandy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6ia3nvK79ZpyoyW,no,social,first,Casey,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_69hRjcHk4i6j9ZB,no,social,first,Nic,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2D7SzE5nv58qiku,no,social,middle,spanglisher,personal name / hypocoristic,,,iberian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_6y97Jvb20pJB5gB,yes,social,first,Eevee,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1l3oDIkXttXGq2G,no,social,middle,Kath,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7r2rD5sYiJveHCJ,yes,social,first,AF,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3UYNtGCwM1Hv2VP,yes,social,middle,Bozo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2ZccKZKeyuUMHtL,no,social,middle,Tommy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_72AkjsCY5C5t1VD,control,none,none,Anette,personal name / hypocoristic,,,germanic_nordic,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_73V0OVMnEWjLoqA,yes,social,last,ANE,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2R7U3U8bsMLVNsx,no,social,middle,LUCY,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3qdWcjLS5iT4vbH,no,informational,middle,Larson,personal name / hypocoristic,,,,1,0,British,whilst,,British/Irish
+R_2AFQbVtpYSq5vgd,control,none,none,madcyril,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8QMNYY0EyiCtVz5,no,informational,middle,Betty,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1qkFuasGwIeqmw8,no,social,first,Np,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6i9kJVEJgVZ50tC,no,informational,middle,A,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2SdxL2128NCpDPF,yes,social,last,Exibo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8eBlFwcoZH6ax4R,no,social,middle,Mag,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6wRfTFmmG142mIE,yes,social,last,Mike Hunt,personal name / hypocoristic,,,,0,1,American,,spelled,North American
+R_14MWQjxxeomOBN2,yes,social,last,lolo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2qX5awSVEYt8D2o,no,informational,middle,Kish,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2kLja9xPF3w3Zue,yes,social,first,Shaz,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_82bP4AFHwIq6NH1,control,none,none,Betty,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3S2luD5WEPMqwq5,no,social,middle,reds,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2nHJr2VEe3dOTLq,no,social,first,Pepe,personal name / hypocoristic,,,iberian,1,0,British,whilst,,non-Anglophone name provenance
+R_71jdXantTqRvQ9U,yes,informational,middle,WY,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6HoE9ZjeXOLphOQ,yes,social,middle,Tater,personal name / hypocoristic,,reference to US-specific popular culture,,0,0,no diagnostic token,,,North American
+R_2FZtOERN1TPVU65,control,none,none,Nelly,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2HAZeuCjCLDoV6R,yes,social,first,elsom,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6NCa2LBPy3dTJ81,no,social,last,Hummingbird,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1Ea6Y1GH6AidQH4,yes,social,middle,Jaime,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5JqK0VJuNwKHOF0,yes,social,middle,joe,initials,,,,0,0,no diagnostic token,,,undetermined
+R_33Ug3Vy4XQ2wchz,no,social,first,Angel,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2DUfpZEyNGQzNLE,yes,social,middle,Pugmum,personal name / hypocoristic,British kinship term,,,0,0,no diagnostic token,,,British/Irish
+R_2zd6usiUZPAdDCM,no,social,first,cb,initials,,,,0,1,American,,skeptical,North American
+R_2ImYFJI198F4IYu,control,none,none,pink unicorn,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_1YWlFUsZVygLeCH,no,social,middle,ZZ Top,personal name / hypocoristic,,reference to US-specific popular culture,,0,0,no diagnostic token,,,North American
+R_8EpptBZTmSTbCEV,yes,informational,middle,Pedro,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1jJa6ONPYl0ZH8Q,control,none,none,Nan,initials,British kinship term,,,3,0,British,nan,,British/Irish
+R_2Bxp8qW6z6KX5AS,yes,social,middle,Marq,personal name / hypocoristic,,,,0,1,American,,color,North American
+R_6LkaiFOWmhkZLV2,yes,social,first,Car,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7nCvBYtfsRCTQ2S,control,none,none,Matt,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_31mFQS9fHGPjmvk,yes,social,first,Malik,personal name / hypocoristic,,,south_asian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_7cwoFcp4IZ0RCDv,no,social,last,Netminder,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_86aj3xeyGsTuOul,yes,informational,middle,Mr Q,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7ZIbgFJvWH4Dn9i,control,none,none,PartnerNicknameTime,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_8PSkCFrvhOGJv9Z,yes,informational,middle,Alex,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5S6JX3W6nHRPLvn,yes,social,first,Sun,initials,,,,0,0,no diagnostic token,,,undetermined
+R_81RtdoGyBi8rFhT,no,informational,middle,coco,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_5du8oLeNw4cnaqB,no,social,first,blossom,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_3s5ro78NNqM4XwM,yes,social,middle,Haidee,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3mkJzSMK1BaGdGd,control,none,none,Catch,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7Rb5U6r0TGfe27n,yes,social,middle,Beany,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_31Imb8nFlkWL293,no,social,middle,elder sister,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_731VuDt28tfI76U,no,social,middle,wolfcharger,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8lPSI2vlh33rD15,control,none,none,Mako,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3oiKEXRjZYi0Cgh,yes,informational,middle,TJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6QKGt8CbYqCf6ks,yes,social,first,Casey,personal name / hypocoristic,,,,0,1,American,,color,North American
+R_6dDNNRVLT2fenxf,yes,social,first,Que,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5n3kOoG7XSG20bn,yes,social,first,Batman,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_3scDt557ptPlPH3,yes,social,last,Sly,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8n6eEZgyguCn1LE,no,informational,middle,TC,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1nAWad61L6HBhyM,yes,social,first,D,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7OcdUR828ymIsgI,yes,social,first,AO,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2k68pmVlQisRlC9,yes,social,last,Annie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8fxYZWMpMJlgifK,yes,social,first,Jess,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2Fez8c9aS0Y8WWv,no,social,first,Jane,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_20eplgPW5bbo6QD,control,none,none,Cat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2bVsUBI5ABOJNdt,no,social,first,Folah,personal name / hypocoristic,,,west_african,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_1DHn4l8eBVrLxXu,yes,social,first,Mimi,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3IDXbX0IQkFwazD,yes,social,first,Joy,initials,,,,0,1,American,,color,North American
+R_2dNb1DckhXXPHpe,no,social,middle,Kay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7OBd2APgyFmzIyd,no,informational,middle,Hue,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2Cyr7YWm63gNwBl,no,informational,middle,Micky Mouse,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2qwPo7W0B7SKRSR,yes,social,first,Zeb1,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_5Uw7M6cygX5q9i1,no,social,last,sally,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3gkDHVa0PUvlHe3,no,social,first,Pook,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_11gsEjNFDfBfqNx,yes,social,middle,Kojera,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6Pj0GtYzZlhNyvv,no,informational,middle,jon,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8mcQ57mLASeXQkN,yes,social,middle,TP,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2QFvjKxvTkKMcjg,no,informational,middle,stacey,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7tk93csoebkGo0N,yes,social,middle,Bill,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_215tQlwNkS2bfYp,no,informational,middle,Chris,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7JEHCld4QzikxOO,no,social,last,Stromae,personal name / hypocoristic,,,francophone,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_8PpVOpoA4Vfyazk,yes,social,last,Daisy2000,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_534nX4xfAgB0mre,yes,social,middle,harry,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_18EhPnCyQMYojq9,yes,social,first,River,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1xcqL6BJVoNR35T,yes,informational,middle,jp,initials,,,,1,0,British,judgement,,British/Irish
+R_3CTwc5K3mgXYsya,yes,social,last,Georgia,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2VJWGF5Ntcg7NHe,control,none,none,Happy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2E5sQRiAVWOa8rJ,control,none,none,Bella,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_19U80aFmfJhzwcx,no,social,last,grace,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3rMUlD3KMFTkA3g,yes,social,last,Iry,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5D6KXYe5SkS291H,yes,social,last,Sam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1t59AA6LN0hFY4L,yes,social,middle,HP,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1LLiXj5a75KjP68,no,social,middle,AKA,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2OcslUGqjwgOorq,control,none,none,Alex_1300x,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_84gweBGnutZJrmp,no,social,first,potato,common noun / persona,,,,1,0,British,colour,,British/Irish
+R_7xk2PcNtPQwt9jb,no,social,last,DP,initials,,,,0,0,no diagnostic token,,,undetermined
+R_82FPyRfiShe8E7A,yes,informational,middle,JayBee,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2NEgu8KdurxFKEO,no,social,last,Anoop,personal name / hypocoristic,,,south_asian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_2qlpI3V6qNBZXxv,no,social,middle,raven,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_1Cs86NncJ58WBbj,yes,social,last,Percy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7eK0BhLGEYaUPTz,yes,informational,middle,mint,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_8dH2KXeoApbWtrH,yes,social,first,Ted,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2R8IxFH4myamY0Z,no,social,middle,FOMO,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2N8jUjO0zvfOM6P,no,informational,middle,AJT,initials,,,,0,0,no diagnostic token,,,undetermined
+R_31gPUt59536oS0q,yes,social,last,Anna,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8DNYRjm5BLMQtZD,yes,social,last,Spore,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2H6sfUQypzoZojk,yes,social,first,Olu,initials,,,west_african,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_6DtjnQhEtp09vH2,no,informational,middle,Dandelion,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6jZCH6SzspB1mLs,no,informational,middle,Festivus,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2QiHuRZZSoGCwdu,yes,social,last,troy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1H8EuNsAaZ2vz2Y,yes,social,first,s,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2N3XL3cG7esg12O,control,none,none,Harry,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8CknLcDfY0Szp5k,control,none,none,john,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8OJtUZVQTS1dpYd,no,social,middle,Lorrie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2PHTSRxMTKFqUZg,yes,social,middle,ble,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6vcsJz7fzswrNVt,control,none,none,Rocky,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7ccrx2TRef82a7T,no,social,middle,Sol,initials,,,,0,0,no diagnostic token,,,undetermined
+R_12FnUGEvAKptyDs,no,social,last,anon,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_8mUzkObXXbAKYSc,no,social,first,Monty,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3fZdtl3EW5Ot6ln,control,none,none,CL,initials,,,,0,0,no diagnostic token,,,undetermined
+R_1HjdCQRi48t68h3,no,social,middle,James,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6fJcFYpw1TIwoPM,no,social,middle,sandy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_69JCAOXN9EsyNXz,no,informational,middle,,missing,,,,1,0,British,judgement,,British/Irish
+R_124IMf0ktEOJLXt,yes,social,last,Bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_17pTWnUnHkf2iuN,no,social,last,Rey,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8CVKcYVJBi3fTzj,no,social,last,kye,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6luD8AXFrwtnbaa,yes,social,last,Milan,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1dXhBBUOtA7zld5,control,none,none,Taxijenn,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7sic4fWi5SS4cr4,no,informational,middle,Bookey,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1kwXdBeD9MddV2p,control,none,none,Moonie,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_3AEJkdHecH7HS86,yes,social,last,Bee,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8LMqyfh2ok2yFq6,no,social,middle,loobylou,personal name / hypocoristic,British rhyming nickname,,,0,0,no diagnostic token,,,British/Irish
+R_6vrwIRwas4yJnxf,no,social,first,Tom,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8hzBIFGBEcpRxVr,no,informational,middle,opeboss,personal name / hypocoristic,,,west_african,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_5mes7x0GmNpCphQ,control,none,none,fuzz,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3i4tUcbfcF4Gnkt,no,social,first,sam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5gtkTk0hSJireKM,yes,social,middle,Jayy,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2EWkUqr7dOXiVlu,yes,social,first,C11,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_5mk3T3AszErWXRA,no,social,first,gmathiews,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3MMetC9Pk5Ro63H,yes,social,first,Crystal,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_73nc8qlKArJHU6R,control,none,none,Stevo,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_8ZEL25DJvuBvV3o,yes,social,last,Pocci,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1pQnJqSnsfxE68F,no,social,middle,Coco,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1fk2ch9L7w3aC5c,yes,social,last,David,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8ii9FGU88zhUB0t,yes,social,first,Bob,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7QQxtQUAH0UiTBv,no,social,first,JayStew,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8h0IVXKzxvk7TCH,control,none,none,jacamo,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6pGcASsX4Y8ts0Q,control,none,none,oscar,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8Q9q3074zshDMQN,yes,social,last,Macca,personal name / hypocoristic,British hypocoristic morphology,,,0,0,no diagnostic token,,,British/Irish
+R_6Cy6TJiQJVgTfB7,yes,social,middle,KELV,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1WgK6m55YvaBgOJ,no,social,last,Pat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_5LjT2oiGdSO5SlV,yes,informational,middle,DJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6qUbe26AO6dFqmf,yes,informational,middle,GITS,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_596WN9XK9ZRgnwl,yes,social,last,jay,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6Ny0xGGBvvfrrFM,no,social,last,Misc,non-name placeholder,,,,0,0,no diagnostic token,,,undetermined
+R_3abOBWYNraszvbI,no,social,last,oo,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3q3AxaR8PMjVawQ,no,social,first,DCD,initials,,,,0,0,no diagnostic token,,,undetermined
+R_9AO4sZK3KraFIJj,yes,social,first,Hippo,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2TaSKVVlAclvj8d,no,social,last,a,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2saTaL02PBq3pn9,no,social,middle,Dave,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_6fNFNLLPTJBMq7n,yes,social,first,pam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_131pGHToLLCqukO,yes,informational,middle,Alex,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1AWlg6DdYq9Jqeg,no,social,middle,Pizza,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_5eXaVX0JDRJxMFu,no,social,middle,dolan,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7eAHrEEQMr5JfIR,yes,social,first,Penny,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8fEipD6n4zXxrfI,yes,social,last,Sam,initials,,,,0,0,no diagnostic token,,,undetermined
+R_6dXiIIfrE175YtX,no,informational,middle,jatti,personal name / hypocoristic,,,south_asian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_7nvZuOULx8WeIJr,no,social,last,Harmony,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2PjmWfcVgWNFqiC,yes,social,last,Tess,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_1wa5yQDrTV8DAf7,control,none,none,RickyBobby,personal name / hypocoristic,,reference to US-specific popular culture,,0,0,no diagnostic token,,,North American
+R_3JvX11Zj9Mx9MNT,yes,social,first,EBUS,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2TNPObBtj30Nlze,no,social,first,TJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_3Q3oB0OY8krnPc8,no,social,middle,Wat,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2Mt9E820VEhQ6x2,yes,social,last,Dom,initials,,,,0,0,no diagnostic token,,,undetermined
+R_7fIultap8XEewRW,yes,informational,middle,karen,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_8C9inRnbxrVunoo,no,informational,middle,Android225,alphanumeric handle,,,,0,0,no diagnostic token,,,undetermined
+R_9gGRmEpJKWdP0tS,yes,social,middle,DK,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8NcI9ZX84vJ3iiB,yes,social,middle,Navegante,personal name / hypocoristic,,,iberian,0,0,no diagnostic token,,,non-Anglophone name provenance
+R_2hbCMG0iYjTyYJb,yes,informational,middle,a,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2OqPayIYosyOiLL,control,none,none,deris,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_3D0KyErrPnQJUqX,no,social,middle,AJ,initials,,,,0,0,no diagnostic token,,,undetermined
+R_2DlbDpOYgxJ7AHL,no,informational,middle,Barry,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_9zHEyyXsgResF8e,yes,informational,middle,kamu,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2rwB4X4oEZugnJO,yes,social,last,rose,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_5UW8A23meB4aYTG,no,social,middle,cora,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_20lA0arMdxjOjeN,yes,social,last,Mjay,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7O6wXAcJMm1m7fI,yes,social,first,Mint,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_2pLzDvLQUhAx6fn,yes,social,last,Proverbs,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2LhEX3idkenQfHL,yes,informational,middle,LP,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8R8QM0VektlvmU7,no,informational,middle,Emzie,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_7YlI5pwSqfPBaEx,no,social,last,Pet,initials,,,,0,0,no diagnostic token,,,undetermined
+R_8zjALFT0ZD2u162,yes,informational,middle,bifz,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2WxaLmcvaEW4UuJ,no,social,first,Nicky,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
+R_2eRDjlEva9iVjVr,no,informational,middle,princess,common noun / persona,,,,0,0,no diagnostic token,,,undetermined
+R_7xS6iSEcZCqGlB1,yes,social,last,Berber,personal name / hypocoristic,,,,0,0,no diagnostic token,,,undetermined
