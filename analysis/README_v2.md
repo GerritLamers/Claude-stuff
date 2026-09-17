@@ -21,13 +21,18 @@ useful only as a schema reference. It is not analysed.
 
 1. **The dependent variable uses four of the five hiring rounds.** d′ is rebuilt from
    the trial-level `TAT_results` record and restricted to the rounds whose feedback
-   matched the assigned condition; the eight attribution trials belonging to the single
-   inconsistent round are dropped. Those applicants were not subject to the manipulation
-   under test, and the trials carry no verification signal (see
-   `correction.dropped_trials_verification` in `analyses.json`). Both scorings are
-   computed, so the comparison can be inspected: `dprime_*` is the corrected index,
-   `dprime_*_all5` the all-round index, and `dprime_*_drop3` a trial-count-matched score
-   used wherever the no-feedback control enters a contrast.
+   matched the assigned condition. The eight attribution trials belonging to the single
+   inconsistent round are scored separately (`dprime_*_inc`, `gap_inc`) and analysed in
+   their own right rather than pooled with the rest: those applicants were not subject to
+   the manipulation under test, so mixing them into one index would mix treated with
+   untreated observations. `dprime_*_drop3` is a trial-count-matched score used wherever
+   the no-feedback control, which has no inconsistent round, enters a contrast.
+
+   The inconsistent round yields three results of its own (`inconsistent` in
+   `analyses.json`): consolidation is just as strong there, the assigned condition has no
+   effect on it, and its serial position does — applicants met in round 1 are consolidated
+   least. A round-type × condition analysis puts a local against a global account of the
+   effect; the two predictors are confounded by design and cannot be separated here.
 2. **The sample is restricted to first-language English speakers** (5 participants
    removed). Prior recruitment experience is retained and analysed as a moderator.
 

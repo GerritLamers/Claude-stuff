@@ -16,6 +16,11 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from docx.text.run import Run
 
+SERIF = "Times New Roman"
+BODY_PT = 11      # 22 half-points, as in the established report style
+SMALL_PT = 10     # tables and notes
+META = RGBColor(0x44, 0x44, 0x44)
+
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results" / "v2"
 FIG = RES / "figures"
@@ -47,12 +52,12 @@ def ci(lo, hi, d=2, lead=True):
 # ------------------------------------------------------------------------- docx helpers
 def style_doc(doc: Document) -> None:
     st = doc.styles["Normal"]
-    st.font.name = "Times New Roman"
-    st.font.size = Pt(12)
-    st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    st.font.name = SERIF
+    st.font.size = Pt(BODY_PT)
+    st.element.rPr.rFonts.set(qn("w:eastAsia"), SERIF)
     pf = st.paragraph_format
-    pf.line_spacing = 2.0
-    pf.space_after = Pt(0)
+    pf.line_spacing = 1.15
+    pf.space_after = Pt(7)
     pf.space_before = Pt(0)
     for s in doc.sections:
         s.top_margin = s.bottom_margin = s.left_margin = s.right_margin = Inches(1)
@@ -71,23 +76,22 @@ def page_numbers(doc: Document) -> None:
             else:
                 el.set(qn("w:fldCharType"), instr)
             run._r.append(el)
-        p.runs[0].font.name = "Times New Roman"
+        p.runs[0].font.name = SERIF
         p.runs[0].font.size = Pt(12)
 
 
 def head(doc: Document, text: str, level: int) -> None:
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(12 if level == 1 else 6)
-    if level == 1:
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt({1: 16, 2: 13, 3: 10}[level])
+    p.paragraph_format.space_after = Pt({1: 8, 2: 6, 3: 5}[level])
     r = p.add_run(text)
     r.bold = True
     r.italic = level >= 3
-    r.font.name = "Times New Roman"
-    r.font.size = Pt(12)
+    r.font.name = SERIF
+    r.font.size = Pt({1: 14, 2: 12, 3: 11}[level])
 
 
-def para(doc: Document, parts, indent: bool = True, space_after: int = 0):
+def para(doc: Document, parts, indent: bool = False, space_after: int = 7):
     """parts: a string, or a list of (text, style) where style in {'', 'i', 'b'}."""
     p = doc.add_paragraph()
     if indent:
@@ -99,17 +103,18 @@ def para(doc: Document, parts, indent: bool = True, space_after: int = 0):
         r = p.add_run(text)
         r.italic = "i" in sty
         r.bold = "b" in sty
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(12)
+        r.font.name = SERIF
+        r.font.size = Pt(BODY_PT)
     return p
 
 
 def bullet(doc: Document, text: str) -> None:
     p = doc.add_paragraph(text, style="List Bullet")
-    p.paragraph_format.line_spacing = 2.0
+    p.paragraph_format.line_spacing = 1.15
+    p.paragraph_format.space_after = Pt(5)
     for r in p.runs:
-        r.font.name = "Times New Roman"
-        r.font.size = Pt(12)
+        r.font.name = SERIF
+        r.font.size = Pt(BODY_PT)
 
 
 def _border(cell, edge: str, sz: int = 6) -> None:
@@ -132,11 +137,11 @@ def apa_table(doc: Document, number: int, title: str, header: list[str],
     p.paragraph_format.space_before = Pt(12)
     r = p.add_run(f"Table {number}")
     r.bold = True
-    r.font.name = "Times New Roman"; r.font.size = Pt(12)
+    r.font.name = SERIF; r.font.size = Pt(BODY_PT)
     p2 = doc.add_paragraph()
     r2 = p2.add_run(title)
     r2.italic = True
-    r2.font.name = "Times New Roman"; r2.font.size = Pt(12)
+    r2.font.name = SERIF; r2.font.size = Pt(BODY_PT)
 
     t = doc.add_table(rows=1, cols=len(header))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -146,7 +151,7 @@ def apa_table(doc: Document, number: int, title: str, header: list[str],
         hdr[i].text = ""
         run = hdr[i].paragraphs[0].add_run(h)
         run.bold = False
-        run.font.name = "Times New Roman"; run.font.size = Pt(10)
+        run.font.name = SERIF; run.font.size = Pt(SMALL_PT)
         hdr[i].paragraphs[0].paragraph_format.line_spacing = 1.0
         hdr[i].paragraphs[0].paragraph_format.space_after = Pt(2)
         _border(hdr[i], "top"); _border(hdr[i], "bottom")
@@ -155,7 +160,7 @@ def apa_table(doc: Document, number: int, title: str, header: list[str],
         for i, v in enumerate(row):
             cells[i].text = ""
             run = cells[i].paragraphs[0].add_run(str(v))
-            run.font.name = "Times New Roman"; run.font.size = Pt(10)
+            run.font.name = SERIF; run.font.size = Pt(SMALL_PT)
             cells[i].paragraphs[0].paragraph_format.line_spacing = 1.0
             cells[i].paragraphs[0].paragraph_format.space_after = Pt(2)
     for c in t.rows[-1].cells:
@@ -170,9 +175,9 @@ def apa_table(doc: Document, number: int, title: str, header: list[str],
         pn.paragraph_format.line_spacing = 1.0
         rn = pn.add_run("Note. ")
         rn.italic = True
-        rn.font.name = "Times New Roman"; rn.font.size = Pt(10)
+        rn.font.name = SERIF; rn.font.size = Pt(SMALL_PT)
         rn2 = pn.add_run(note)
-        rn2.font.name = "Times New Roman"; rn2.font.size = Pt(10)
+        rn2.font.name = SERIF; rn2.font.size = Pt(SMALL_PT)
 
 
 def figure(doc: Document, number: int, title: str, path: Path, note: str = "",
@@ -181,11 +186,11 @@ def figure(doc: Document, number: int, title: str, path: Path, note: str = "",
     p.paragraph_format.space_before = Pt(12)
     r = p.add_run(f"Figure {number}")
     r.bold = True
-    r.font.name = "Times New Roman"; r.font.size = Pt(12)
+    r.font.name = SERIF; r.font.size = Pt(BODY_PT)
     p2 = doc.add_paragraph()
     r2 = p2.add_run(title)
     r2.italic = True
-    r2.font.name = "Times New Roman"; r2.font.size = Pt(12)
+    r2.font.name = SERIF; r2.font.size = Pt(BODY_PT)
     pic = doc.add_paragraph()
     pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pic.paragraph_format.line_spacing = 1.0
@@ -195,9 +200,9 @@ def figure(doc: Document, number: int, title: str, path: Path, note: str = "",
         pn.paragraph_format.line_spacing = 1.0
         rn = pn.add_run("Note. ")
         rn.italic = True
-        rn.font.name = "Times New Roman"; rn.font.size = Pt(10)
+        rn.font.name = SERIF; rn.font.size = Pt(SMALL_PT)
         rn2 = pn.add_run(note)
-        rn2.font.name = "Times New Roman"; rn2.font.size = Pt(10)
+        rn2.font.name = SERIF; rn2.font.size = Pt(SMALL_PT)
 
 
 # ------------------------------------------------------------------ inline stat writers
@@ -215,21 +220,21 @@ def f_stat(rec: dict) -> list[tuple[str, str]]:
 
 
 def eta_run(p, value, lo, hi):
-    r = p.add_run("η"); r.italic = True; r.font.name = "Times New Roman"; r.font.size = Pt(12)
+    r = p.add_run("η"); r.italic = True; r.font.name = SERIF; r.font.size = Pt(12)
     r2 = p.add_run("2"); r2.font.superscript = True; r2.font.size = Pt(12)
     r3 = p.add_run("p"); r3.font.subscript = True; r3.italic = True; r3.font.size = Pt(12)
     r4 = p.add_run(f" = {nolead(value, 3)}, 90% CI {ci(lo, hi, 3, False)}")
-    r4.font.name = "Times New Roman"; r4.font.size = Pt(12)
+    r4.font.name = SERIF; r4.font.size = Pt(12)
 
 
 def stat_para(doc: Document, lead: str, rec: dict, kind: str = "F", tail: str = "",
               one_tailed: bool = False) -> None:
     p = doc.add_paragraph()
-    p.paragraph_format.first_line_indent = Inches(0.5)
+
     def add(txt, it=False, sup=False, sub=False):
         r = p.add_run(txt)
         r.italic = it; r.font.superscript = sup; r.font.subscript = sub
-        r.font.name = "Times New Roman"; r.font.size = Pt(12)
+        r.font.name = SERIF; r.font.size = Pt(BODY_PT)
     add(lead)
     if kind == "F":
         add("F", True); add(f"({rec['df1']}, {rec['df2']}) = {f2(rec['F'])}, ")
@@ -249,20 +254,18 @@ def stat_para(doc: Document, lead: str, rec: dict, kind: str = "F", tail: str = 
     add(tail)
 
 
-def rich(doc: Document, parts, indent: bool = True):
+def rich(doc: Document, parts, indent: bool = False):
     """One paragraph mixing prose and inline statistics.
 
     parts: list of str (plain prose), ("i", text) for italics, or
     ("F"|"t"|"t1"|"dz", record) for a formatted test statistic.
     """
     p = doc.add_paragraph()
-    if indent:
-        p.paragraph_format.first_line_indent = Inches(0.5)
 
     def add(txt, it=False, sup=False, sub=False):
         r = p.add_run(txt)
         r.italic = it; r.font.superscript = sup; r.font.subscript = sub
-        r.font.name = "Times New Roman"; r.font.size = Pt(12)
+        r.font.name = SERIF; r.font.size = Pt(BODY_PT)
 
     for item in parts:
         if isinstance(item, str):
@@ -316,7 +319,7 @@ def _italicise_paragraph(p, pattern=None) -> None:
             nr = Run(new, p)
             nr.text = text
             nr.italic = ital
-            nr.font.name = "Times New Roman"
+            nr.font.name = SERIF
             nr.font.size = run.font.size
             anchor = nr
 
@@ -341,22 +344,22 @@ def italicise_symbols(doc: Document) -> None:
                             r0 = p.runs[-1]
                             r0.text = sym
                             r0.italic = True
-                            r0.font.name = "Times New Roman"
-                            r0.font.size = Pt(10)
+                            r0.font.name = SERIF
+                            r0.font.size = Pt(SMALL_PT)
                             if rest:
                                 r1 = p.add_run(rest)
-                                r1.font.name = "Times New Roman"
-                                r1.font.size = Pt(10)
+                                r1.font.name = SERIF
+                                r1.font.size = Pt(SMALL_PT)
                             continue
                         if p.text.strip() == "\u03b72p":
                             for run in p.runs:
                                 run.text = ""
                             r0 = p.runs[-1]
                             r0.text = "\u03b7"; r0.italic = True
-                            r0.font.name = "Times New Roman"; r0.font.size = Pt(10)
-                            r1 = p.add_run("2"); r1.font.superscript = True; r1.font.size = Pt(10)
+                            r0.font.name = SERIF; r0.font.size = Pt(SMALL_PT)
+                            r1 = p.add_run("2"); r1.font.superscript = True; r1.font.size = Pt(SMALL_PT)
                             r2 = p.add_run("p"); r2.font.subscript = True; r2.italic = True
-                            r2.font.size = Pt(10)
+                            r2.font.size = Pt(SMALL_PT)
                             continue
                         _italicise_paragraph(p, HEADER_TOKEN)
                         continue
@@ -379,23 +382,21 @@ def build() -> Path:
     d = R["demographics"]
     soc_yes = 162; soc_no = 145
 
-    # ------------------------------------------------------------------- title page
-    for _ in range(6):
-        doc.add_paragraph()
+    # ------------------------------------------------------------------ header block
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("Social Verification, Sequence Position, and Impression Consolidation "
-                  "in a Collaborative Hiring Task")
-    r.bold = True; r.font.name = "Times New Roman"; r.font.size = Pt(12)
-    doc.add_paragraph()
-    for line in ["Data Report and Statistical Results", "",
-                 f"N = {R['n_total']} participants reporting English as a first language",
-                 "", "17 September 2026"]:
-        p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        rr = p.add_run(line); rr.font.name = "Times New Roman"; rr.font.size = Pt(12)
-    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    p.paragraph_format.space_after = Pt(4)
+    r = p.add_run("Social Verification, Sequence Position, and Impression Consolidation")
+    r.bold = True; r.font.name = SERIF; r.font.size = Pt(17)
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = Pt(4)
+    r = p.add_run("Data Report and Results (Study SV2)")
+    r.italic = True; r.font.name = SERIF; r.font.size = Pt(13)
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = Pt(14)
+    r = p.add_run(f"N = {R['n_total']} after exclusions  \u00b7  Analyses prepared 17 September 2026")
+    r.font.name = SERIF; r.font.size = Pt(BODY_PT); r.font.color.rgb = META
 
-    # ---------------------------------------------------------------------- overview
-    head(doc, "Overview", 1)
+    # ---------------------------------------------------------------- framing paragraphs
     para(doc, "This report presents the analysis of an online experiment in which "
               "participants made a series of hiring decisions and received feedback about "
               "a partner's decisions. The experiment asks whether having one's choices "
@@ -416,32 +417,8 @@ def build() -> Path:
               "criterion; it is retained and examined as a moderator.")
 
     # ====================================================================== 1. METHOD
-    head(doc, "Method", 1)
-    head(doc, "Participants and Exclusions", 2)
-    exc = R["exclusions"]
-    para(doc, f"The export contained {int(exc[0]['n_remaining'])} responses. Exclusions were "
-              f"applied in the order shown in Table 1, leaving a final sample of "
-              f"N = {R['n_total']}. Participants averaged {f2(d['age_m'], 1)} years of age "
-              f"(SD = {f2(d['age_sd'], 1)}, range {int(d['age_min'])}–{int(d['age_max'])}); "
-              f"{d['gender'].get('Female', 0)} identified as female, "
-              f"{d['gender'].get('Male', 0)} as male, and "
-              f"{d['gender'].get('Non-binary / third gender', 0) + d['gender'].get('Prefer not to say', 0)} "
-              f"as non-binary or preferred not to say. "
-              f"{d['hiring_experience_n']} participants reported prior recruitment or hiring "
-              f"experience. The median completion time was {f2(d['duration_median'], 1)} minutes "
-              f"(IQR {f2(d['duration_iqr'][0], 1)}–{f2(d['duration_iqr'][1], 1)}).")
-
-    apa_table(doc, 1, "Exclusion Cascade",
-              ["Step", "n remaining", "n removed"],
-              [[e["step"], int(e["n_remaining"]),
-                "—" if pd.isna(e["n_removed"]) else int(e["n_removed"])] for e in exc],
-              note="Attention check 2 required selecting “Strongly agree” and attention check 3 "
-                   "required selecting “Disagree”. Suspicion about the partner was not used as an "
-                   "exclusion criterion; it is examined as a robustness check. Prior recruitment "
-                   "experience was likewise not an exclusion criterion.",
-              widths=[3.6, 1.4, 1.2])
-
-    head(doc, "Design", 2)
+    head(doc, "1. Data report", 1)
+    head(doc, "1.1 Design", 2)
     para(doc, "Participants completed a five-round hiring task with a putative partner, "
               "“Alex”. In each round they chose between two applicants and then saw "
               "feedback. The study crossed two manipulations and added two comparison arms.")
@@ -469,14 +446,38 @@ def build() -> Path:
         ver = {"yes": "Verification", "no": "No verification", "control": "—"}[c["verification"]]
         seq = SEQ_LABEL.get(c["sequence"], "—")
         rows.append([src, ver, seq, c["n"]])
-    apa_table(doc, 2, "Cell Sizes in the Final Sample",
+    apa_table(doc, 2, "Cell sizes in the final sample",
               ["Feedback source", "Verification", "Inconsistent round", "n"], rows,
               note=f"Social conditions n = {soc_yes + soc_no}; informational conditions n = 111; "
                    f"no-feedback control n = 64.",
               widths=[1.7, 1.7, 1.8, 0.8])
 
-    head(doc, "Measures", 2)
-    head(doc, "Trait Attribution Task", 3)
+    head(doc, "1.2 Participants and exclusions", 2)
+    exc = R["exclusions"]
+    para(doc, f"The export contained {int(exc[0]['n_remaining'])} responses. Exclusions were "
+              f"applied in the order shown in Table 1, leaving a final sample of "
+              f"N = {R['n_total']}. Participants averaged {f2(d['age_m'], 1)} years of age "
+              f"(SD = {f2(d['age_sd'], 1)}, range {int(d['age_min'])}–{int(d['age_max'])}); "
+              f"{d['gender'].get('Female', 0)} identified as female, "
+              f"{d['gender'].get('Male', 0)} as male, and "
+              f"{d['gender'].get('Non-binary / third gender', 0) + d['gender'].get('Prefer not to say', 0)} "
+              f"as non-binary or preferred not to say. "
+              f"{d['hiring_experience_n']} participants reported prior recruitment or hiring "
+              f"experience. The median completion time was {f2(d['duration_median'], 1)} minutes "
+              f"(IQR {f2(d['duration_iqr'][0], 1)}–{f2(d['duration_iqr'][1], 1)}).")
+
+    apa_table(doc, 1, "Exclusion cascade",
+              ["Step", "n remaining", "n removed"],
+              [[e["step"], int(e["n_remaining"]),
+                "—" if pd.isna(e["n_removed"]) else int(e["n_removed"])] for e in exc],
+              note="Attention check 2 required selecting “Strongly agree” and attention check 3 "
+                   "required selecting “Disagree”. Suspicion about the partner was not used as an "
+                   "exclusion criterion; it is examined as a robustness check. Prior recruitment "
+                   "experience was likewise not an exclusion criterion.",
+              widths=[3.6, 1.4, 1.2])
+
+    head(doc, "1.3 Measures", 2)
+    head(doc, "Trait attribution task", 3)
     para(doc, "After the hiring rounds participants completed 40 trials in which a single "
               "trait word appeared beneath one applicant's photograph and they answered "
               "“yes” or “no” as to whether the trait described that applicant. Trials were "
@@ -486,7 +487,7 @@ def build() -> Path:
               "positive–negative pairs of recruitment-relevant attributes (e.g., "
               "competent–incompetent, reliable–unreliable). Response latency was recorded on "
               "every trial.")
-    head(doc, "Self-Report Measures", 3)
+    head(doc, "Self-report measures", 3)
     sc = {s["scale"]: s for s in R["scales"]}
     para(doc, f"Shared reality with the partner was measured with the five-item SR-T scale "
               f"(α = {nolead(sc['srt']['alpha'], 2)}, ω = {nolead(sc['srt']['omega'], 2)}), "
@@ -506,7 +507,7 @@ def build() -> Path:
               "Comparisons involving shared reality are therefore restricted to the social "
               "and control arms.")
 
-    head(doc, "Construction of the Dependent Variable", 2)
+    head(doc, "1.4 Construction of the dependent variable", 2)
     para(doc, "Impression consolidation was indexed with signal-detection discriminability "
               "(d′), following the choice-consistency coding used by Masi et al. (2026). The "
               "index was computed from the trial-level attribution record rather than from "
@@ -518,7 +519,9 @@ def build() -> Path:
               "not subject to the treatment whose effect is being estimated. Retaining their "
               "eight attribution trials would mix treated and untreated observations within "
               "each participant's score. The restriction leaves 32 of the 40 trials, eight in "
-              "each applicant-type × valence cell. The no-feedback control has no inconsistent "
+              "each applicant-type × valence cell. The eight excluded trials are scored on the "
+              "same definitions and analysed in their own right in Section 2.7. The no-feedback "
+              "control has no inconsistent "
               "round; for contrasts involving the control, a trial-count-matched score that "
               "drops round 3 for every arm is used instead, so that cell size is not "
               "confounded with condition.", )
@@ -528,7 +531,7 @@ def build() -> Path:
                  "d′non-chosen = z(“yes” to a negative trait about the non-chosen applicant) "
                  "− z(“yes” to a positive trait about the non-chosen applicant)"]:
         pp = doc.add_paragraph(); pp.paragraph_format.left_indent = Inches(0.5)
-        rr = pp.add_run(line); rr.font.name = "Times New Roman"; rr.font.size = Pt(11)
+        rr = pp.add_run(line); rr.font.name = SERIF; rr.font.size = Pt(11)
     para(doc, "Higher values indicate more choice-consistent attribution. Hit and false-alarm "
               "rates were corrected with the Hautus (1995) log-linear rule before the z "
               "transform, because with eight trials per cell rates of 0 and 1 are frequent and "
@@ -538,7 +541,7 @@ def build() -> Path:
               "within each trait valence, yields the same overall index and differs only in "
               "how it is decomposed.")
 
-    head(doc, "Analytic Approach", 2)
+    head(doc, "1.5 Analytic approach", 2)
     para(doc, "The primary model is a mixed-design analysis of variance with social "
               "verification and sequence position as between-subjects factors and applicant "
               "type as a two-level within-subjects factor. Because the within-subjects factor "
@@ -570,10 +573,10 @@ def build() -> Path:
               f"with confidence in this sample.")
 
     # ===================================================================== 2. RESULTS
-    head(doc, "Results", 1)
+    head(doc, "2. Results", 1)
 
     # ------------------------------------------------- 2.1 participant background
-    head(doc, "What Can Be Established About Participants' Background", 2)
+    head(doc, "2.1 What can be established about participants' background", 2)
     o = R["origin"]
     para(doc, f"The export carries no country field, and Prolific's demographic file was not "
               f"merged into it, so nationality cannot be read off directly. The only "
@@ -626,7 +629,7 @@ def build() -> Path:
             ["American-only spelling in free text", o["register"].get("American", 0),
              ", ".join(o["american_tokens"][:5])],
             ["No diagnostic marker of any kind", R["n_total"] - o["n_diagnostic"], "—"]]
-    apa_table(doc, 3, "Indirect Indicators of Participants' Linguistic Background",
+    apa_table(doc, 3, "Indirect indicators of participants' linguistic background",
               ["Indicator", "n", "Examples"], rows,
               note="Indicators are not mutually exclusive; the final row counts participants "
                    "carrying none of them. Nickname form: personal name or hypocoristic "
@@ -638,7 +641,7 @@ def build() -> Path:
               widths=[3.0, 0.6, 2.6])
 
     # ------------------------------------------------------- 2.2 manipulation checks
-    head(doc, "Manipulation Checks", 2)
+    head(doc, "2.2 Manipulation checks", 2)
     m = R["manipulation"]["social"]; mi = R["manipulation"]["informational"]
     stat_para(doc, "Participants accurately recalled how often their partner had agreed with "
                    f"them. In the social conditions, those who received verification reported a "
@@ -649,7 +652,7 @@ def build() -> Path:
               tail=". Both manipulations were delivered as intended.")
 
     # -------------------------------------------------------------- 2.3 self-report
-    head(doc, "Shared Reality and Related Constructs", 2)
+    head(doc, "2.3 Shared reality and related constructs", 2)
     para(doc, "Social verification produced very large effects on every relational measure "
               "(Table 4). Participants whose partner agreed with them reported far greater "
               "shared reality, greater epistemic trust in the partner's judgement, and greater "
@@ -664,7 +667,7 @@ def build() -> Path:
         rows.append([label, f"{f2(s['m1'])} ({f2(s['sd1'])})", f"{f2(s['m2'])} ({f2(s['sd2'])})",
                      f2(s["t"]), pv(s["p"]).replace("= ", ""),
                      f"{f2(s['d'])} {ci(s['d_low'], s['d_high'])}"])
-    apa_table(doc, 4, "Self-Report Measures as a Function of Social Verification",
+    apa_table(doc, 4, "Self-report measures as a function of social verification",
               ["Measure", "Verification M (SD)", "No verification M (SD)", "t", "p", "d [95% CI]"],
               rows, note=f"Social conditions only (n = {soc_yes + soc_no}). Welch's t.",
               widths=[1.9, 1.2, 1.2, 0.55, 0.6, 1.2])
@@ -681,7 +684,7 @@ def build() -> Path:
                "participants spent in agreement or disagreement before reporting."])
 
     # --------------------------------------------------------------- 2.4 trajectory
-    head(doc, "The Shared-Reality Trajectory Across Rounds", 2)
+    head(doc, "2.4 The shared-reality trajectory across rounds", 2)
     oy = R["trajectory"]["odd_round"]["yes"]; on = R["trajectory"]["odd_round"]["no"]
     cs = R["trajectory"]["control_stability"]
     para(doc, "The repeated slider makes the manipulation visible as it unfolds (Figure 1). "
@@ -700,8 +703,8 @@ def build() -> Path:
                f"first round versus {f2(cs['m1'], 1)} after the fifth), ", ("dz", cs),
                ". The divergence in the other conditions is therefore attributable to the "
                "feedback rather than to the passage of the task."])
-    figure(doc, 1, "Shared Reality Across the Five Hiring Rounds, by Verification Condition "
-                   "and Position of the Inconsistent Round",
+    figure(doc, 1, "Shared reality across the five hiring rounds, by verification condition "
+                   "and position of the inconsistent round",
            FIG / "figure1_trajectory.png", width=6.5,
            note="Shaded bands mark the round whose feedback departed from the prevailing "
                 "pattern. Error bars are 95% confidence intervals. The no-feedback control is "
@@ -709,7 +712,7 @@ def build() -> Path:
                 "R5 = immediately after those rounds.")
 
     # ------------------------------------------------------ 2.5 primary consolidation
-    head(doc, "Primary Analysis: Impression Consolidation", 2)
+    head(doc, "2.5 Primary analysis: impression consolidation", 2)
     para(doc, "Descriptive statistics for the trait-attribution task appear in Table 5 and the "
               "primary model in Table 6.")
     dsc = {(r["verification"], r["sequence"]): r for r in R["primary_desc"]}
@@ -723,7 +726,7 @@ def build() -> Path:
                          f"{f2(dch[k]['mean'])} ({f2(dch[k]['std'])})",
                          f"{f2(dnc[k]['mean'])} ({f2(dnc[k]['std'])})",
                          f"{f2(dsc[k]['mean'])} ({f2(dsc[k]['std'])})"])
-    apa_table(doc, 5, "Discriminability (d′) in the Trait Attribution Task, by Condition",
+    apa_table(doc, 5, "Discriminability (d′) in the trait attribution task, by condition",
               ["Verification", "Inconsistent round", "n", "Chosen M (SD)",
                "Non-chosen M (SD)", "Overall M (SD)"], rows,
               note="Higher values indicate more choice-consistent trait attribution. The overall "
@@ -742,13 +745,13 @@ def build() -> Path:
         rows.append([label_map.get(rec["term"], rec["term"]), f"{rec['df1']}, {rec['df2']}",
                      f2(rec["F"]), pv(rec["p"]).replace("= ", ""), nolead(rec["eta2p"], 3),
                      ci(rec["ci_low"], rec["ci_high"], 3, False)])
-    apa_table(doc, 6, "Mixed Analysis of Variance on Discriminability",
+    apa_table(doc, 6, "Mixed analysis of variance on discriminability",
               ["Effect", "df", "F", "p", "η2p", "90% CI"], rows,
               note="Applicant type (chosen vs. non-chosen) is the within-subjects factor. Social "
                    "conditions only. Type III sums of squares.",
               widths=[2.4, 0.85, 0.6, 0.65, 0.6, 1.1])
 
-    head(doc, "The Consolidation Effect Itself", 3)
+    head(doc, "The consolidation effect itself", 3)
     wa = R["within_applicant"]; e = R["endorsement"]
     wrec = get(R["primary_anova"], "within")
     rich(doc, [f"Participants drew a sharp distinction between the applicant they had chosen "
@@ -766,7 +769,7 @@ def build() -> Path:
               f"endorsements at {nolead(e['yes_chosen_neg']['m'])}. Consolidation in this "
               f"paradigm is a gradient of relative favourability, not the manufacture of a villain.")
 
-    head(doc, "Effect of Social Verification", 3)
+    head(doc, "Effect of social verification", 3)
     vo = R["verification_overall"]; vrec = get(R["primary_anova"], "verification")
     rich(doc, ["Social verification increased consolidation, ", ("F", vrec),
                f". On the overall index, verified participants scored M = {f2(vo['m1'])} "
@@ -781,15 +784,15 @@ def build() -> Path:
                "carries half the relevant information. The applicant × verification interaction "
                "was null, ", ("F", inter), ": verification shifted the chosen and rejected "
                "applicants together rather than pulling them apart."])
-    figure(doc, 2, "Discriminability for Chosen and Non-Chosen Applicants, by Verification "
-                   "Condition and Sequence Position",
+    figure(doc, 2, "Discriminability for chosen and non-chosen applicants, by verification "
+                   "condition and sequence position",
            FIG / "figure2_dprime.png", width=5.9,
            note="Error bars are 95% confidence intervals. Positive values indicate "
                 "choice-consistent attribution; the negative values for the non-chosen "
                 "applicant indicate that positive traits were still endorsed more often than "
                 "negative ones for the rejected candidate.")
-    figure(doc, 3, "Proportion of “Yes” Responses by Applicant Type, Trait Valence, and "
-                   "Verification Condition",
+    figure(doc, 3, "Proportion of “yes” responses by applicant type, trait valence, and "
+                   "verification condition",
            FIG / "figure3_endorsement.png", width=4.4,
            note="Error bars are 95% confidence intervals. The dotted line marks chance "
                 "endorsement. Social conditions only. Positive traits were endorsed for the "
@@ -797,7 +800,7 @@ def build() -> Path:
                 "devaluation.")
 
     # ------------------------------------------------------------ 2.6 sequence position
-    head(doc, "Sequence Position", 2)
+    head(doc, "2.6 Sequence position", 2)
     srec = get(R["primary_anova"], "sequence")
     irec = get(R["primary_anova"], "verification × sequence")
     trec = get(R["primary_anova"], "within × verification × sequence")
@@ -811,42 +814,155 @@ def build() -> Path:
               "left no trace on how applicants were subsequently described. What the trait "
               "attribution task appears to record is the cumulative balance of agreement across "
               "the session, not the order in which it arrived.")
+    para(doc, "One qualification belongs here. This null concerns the index built from the four "
+              "consistent rounds, in which each participant contributes applicants drawn from "
+              "several serial positions, so position is averaged over. When the analysis is "
+              "narrowed to the single round whose position was actually manipulated, a "
+              "serial-position effect does appear; Section 2.7 reports it.")
 
-    # --------------------------------------------------- 2.7 the trial restriction
-    head(doc, "The Contribution of the Inconsistent Round", 2)
-    cor = R["correction"]
-    para(doc, "Because the dependent variable is defined on a subset of trials, it is worth "
-              "showing directly what the excluded trials contain. Figure 4 sets the two "
-              "scorings side by side.")
-    dvk = cor["dropped_vs_kept"]; dtv = cor["dropped_trials_verification"]
-    vunc = cor["verification_uncorrected"]; vunc_rec = get(cor["anova_uncorrected"], "verification")
-    para(doc, f"On the retained trials the choice-consistency gap — the endorsement rate for "
-              f"choice-consistent traits minus the rate for choice-inconsistent traits — was "
-              f"{nolead(dvk['m1'], 3)} on average, and on the excluded trials "
-              f"{nolead(dvk['m2'], 3)}. The two do not differ overall, which is unsurprising: "
-              f"choosing an applicant produces choice-consistent description regardless of "
-              f"feedback.")
-    rich(doc, ["What the excluded trials lack is any trace of the manipulation. Verification did "
-               "not affect the choice-consistency gap on those trials at all, ", ("t", dtv),
-               ", whereas on the retained trials it did, ", ("t", R["verification_gap"]), "."])
-    rich(doc, ["The excluded trials therefore contribute variance but no signal, and including "
-               "them attenuates the estimate: scored across all five rounds the verification "
-               "effect falls to ", ("t", vunc), " in the same sample, and in the corresponding "
-               "factorial model to ", ("F", vunc_rec), ". The two scorings correlate at ",
-               ("i", "r"), f" = {nolead(cor['r']['r'], 2)}, so this is a difference in precision "
-               f"rather than in construct."])
-    figure(doc, 4, "Consolidation Under the Two Scorings, and the Content of the Excluded Trials",
-           FIG / "figure4_correction.png", width=6.5,
-           note="Left: the overall consolidation index computed from the four consistent rounds "
-                "and from all five. Right: the choice-consistency gap computed separately on the "
-                "trials that are retained and on those belonging to the inconsistent round. "
-                "Error bars are 95% confidence intervals. Social conditions only.")
+    # ------------------------------------------- 2.7 the inconsistent round on its own
+    head(doc, "2.7 The inconsistent round", 2)
+    ic = R["inconsistent"]
+    para(doc, "The round whose feedback departed from the prevailing pattern is excluded from "
+              "the index above, but it is informative in its own right. Its two applicants were "
+              "seen under feedback of the opposite sign to the condition the participant was "
+              "assigned to, so it provides a within-study comparison in which the hiring choice "
+              "is held constant and the feedback is reversed. Eight attribution trials per "
+              "participant bear on it, two in each applicant-type × valence cell; the "
+              "discriminability index is correspondingly coarse, so it is read alongside the "
+              "proportion-based choice-consistency gap and the trial-level model.")
+
+    head(doc, "Consolidation occurs in that round too", 3)
+    rich(doc, [f"Participants distinguished the applicant they chose in that round from the one "
+               f"they rejected just as they did elsewhere: d′ was "
+               f"{f2(ic['within_applicant']['m1'])} for the chosen applicant and "
+               f"{f2(ic['within_applicant']['m2'])} for the non-chosen applicant, ",
+               ("dz", ic["within_applicant"]), ". The choice-consistency gap was ",
+               ("i", "M"), f" = {nolead(ic['gap_vs_zero']['m'], 3)} "
+               f"(SD = {nolead(ic['gap_vs_zero']['sd'], 3)}), reliably above zero, ",
+               ("dz", ic["gap_vs_zero"]), ". Choosing an applicant consolidates the impression "
+               "of that applicant whatever the partner then says."])
+    rich(doc, [f"Latencies behaved the same way: responses about the applicant chosen in that "
+               f"round were faster ({f2(ic['latency']['m1'], 0)} ms) than responses about the "
+               f"one rejected in it ({f2(ic['latency']['m2'], 0)} ms), ", ("dz", ic["latency"]),
+               "."])
+
+    head(doc, "The verification manipulation does not reach it", 3)
+    rich(doc, ["What the round does not show is any effect of the assigned condition. "
+               "Discriminability for its applicants was ",
+               ("i", "M"), f" = {f2(ic['verification_dprime']['m1'])} under verification against ",
+               ("i", "M"), f" = {f2(ic['verification_dprime']['m2'])} under no verification, ",
+               ("t", ic["verification_dprime"]), ", and the factorial model returns the same "
+               "null, ", ("F", get(ic["anova"], "verification")),
+               ". This is what the exclusion of these trials from the main index assumes, and it "
+               "is worth stating as a result rather than only as an assumption: the applicants "
+               "whom the manipulation did not touch show no trace of it."])
+
+    head(doc, "Serial position", 3)
+    sq = {r["sequence"]: r for r in ic["desc_seq_pooled"]}
+    sc = ic["seq_contrasts"]
+    rich(doc, ["Because the inconsistent round sat at position 1, 3, or 5 by random assignment, "
+               "and because its feedback was of the same kind wherever it sat, its applicants "
+               "supply a clean serial-position comparison. Position mattered, ",
+               ("F", get(ic["anova"], "sequence")),
+               f". Consolidation was weakest for the applicants seen in round 1 "
+               f"(M = {f2(sq['first']['mean'])}, SD = {f2(sq['first']['std'])}, "
+               f"n = {int(sq['first']['count'])}), strongest for those seen in round 3 "
+               f"(M = {f2(sq['middle']['mean'])}, SD = {f2(sq['middle']['std'])}, "
+               f"n = {int(sq['middle']['count'])}), and intermediate in round 5 "
+               f"(M = {f2(sq['last']['mean'])}, SD = {f2(sq['last']['std'])}, "
+               f"n = {int(sq['last']['count'])})."])
+    rich(doc, ["The reliable contrast is round 3 against round 1, ", ("t", sc["middle_vs_first"]),
+               "; round 5 against round 1 fell short, ", ("t", sc["last_vs_first"]),
+               ", and round 3 against round 5 was null, ", ("t", sc["middle_vs_last"]),
+               ". The condition × position interaction was not significant, ",
+               ("F", get(ic["anova"], "verification × sequence")),
+               ". The pattern is a primacy disadvantage rather than a recency advantage: "
+               "applicants met in the very first round, before any pattern of feedback had been "
+               "established and with the longest interval before the attribution task, were "
+               "described least consistently with the choice made about them."])
+
+    head(doc, "Round-level feedback versus condition", 3)
+    rt_i = ic["roundtype_simple"]
+    brf = ic["by_round_feedback"]
+    para(doc, "Comparing the inconsistent round with the four consistent rounds within the same "
+              "participant puts two accounts against each other. On a global account, what "
+              "matters is the overall balance of agreement across the session, so consolidation "
+              "should follow the assigned condition and be the same for both kinds of round. On "
+              "a local account, what matters is the feedback attached to each round, so the two "
+              "kinds of round should differ in opposite directions in the two conditions — "
+              "because under verification the consistent rounds are the agreeing ones, whereas "
+              "under no verification it is the inconsistent round that carries the agreement.")
+    rich(doc, ["The data lean towards the local account without establishing it. The "
+               "descriptive crossover is present (Figure 4c): under verification the gap was ",
+               ("i", "M"), f" = {nolead(rt_i['yes']['m1'], 3)} on the consistent rounds against ",
+               ("i", "M"), f" = {nolead(rt_i['yes']['m2'], 3)} on the inconsistent one, ",
+               ("dz", rt_i["yes"]), ", while under no verification it ran the other way, ",
+               ("i", "M"), f" = {nolead(rt_i['no']['m1'], 3)} against ", ("i", "M"),
+               f" = {nolead(rt_i['no']['m2'], 3)}, ", ("dz", rt_i["no"]),
+               ". Re-expressed by the feedback the round itself carried, rounds on which the "
+               "participant was agreed with produced a gap of ", ("i", "M"),
+               f" = {nolead(brf['agree_m'], 3)} and rounds on which they were contradicted ",
+               ("i", "M"), f" = {nolead(brf['disagree_m'], 3)}."])
+    rich(doc, ["The interaction that would license the local reading did not reach significance, ",
+               ("F", get(ic["roundtype_anova_gap"], "within × verification")),
+               ", and neither did the round-type main effect, ",
+               ("F", get(ic["roundtype_anova_gap"], "within")),
+               ". A trial-level model carrying both predictors is equally equivocal: the "
+               "three-way term for the assigned condition gave ",
+               ("i", "OR"),
+               f" = {f2([g for g in ic['gee_roundfeedback'] if g['term'] == 'chosen_c:valence_c:ver_c'][0]['or_'])}, ",
+               ("i", "p"),
+               f" = {nolead([g for g in ic['gee_roundfeedback'] if g['term'] == 'chosen_c:valence_c:ver_c'][0]['p'], 3)}, "
+               f"and the term for the feedback of the round itself ", ("i", "OR"),
+               f" = {f2([g for g in ic['gee_roundfeedback'] if g['term'] == 'chosen_c:valence_c:agree_c'][0]['or_'])}, ",
+               ("i", "p"),
+               f" = {nolead([g for g in ic['gee_roundfeedback'] if g['term'] == 'chosen_c:valence_c:agree_c'][0]['p'], 3)}. "
+               f"The two predictors are partly confounded by construction — four of five rounds "
+               f"always match the condition — so this design cannot separate them cleanly. "
+               f"Doing so would require varying the number of deviating rounds."])
+
+    rich(doc, ["Within the inconsistent round taken alone, the trial-level model confirms strong "
+               "choice-consistency, ", ("i", "OR"),
+               f" = {f2([g for g in ic['gee'] if g['term'] == 'chosen_c:valence_c'][0]['or_'])}, ",
+               ("i", "p"), " < .001, and no moderation by condition, ", ("i", "OR"),
+               f" = {f2([g for g in ic['gee'] if g['term'] == 'chosen_c:valence_c:ver_c'][0]['or_'])}, ",
+               ("i", "p"),
+               f" = {nolead([g for g in ic['gee'] if g['term'] == 'chosen_c:valence_c:ver_c'][0]['p'], 3)} "
+               f"({ic['n_trials_inc']:,} trials)."])
+
+    rows = []
+    for ver, vlab in [("yes", "Verification"), ("no", "No verification")]:
+        dd = [r for r in ic["desc"] if r["verification"] == ver][0]
+        gg = [r for r in ic["desc_gap"] if r["verification"] == ver][0]
+        rows.append([vlab, int(dd["count"]), f"{f2(dd['mean'])} ({f2(dd['std'])})",
+                     f"{nolead(gg['mean'], 3)} ({nolead(gg['std'], 3)})"])
+    for seq, slab in [("first", "Round 1"), ("middle", "Round 3"), ("last", "Round 5")]:
+        dd = sq[seq]
+        rows.append([f"Serial position: {slab}", int(dd["count"]),
+                     f"{f2(dd['mean'])} ({f2(dd['std'])})", "—"])
+    apa_table(doc, 7, "The inconsistent round: discriminability and choice-consistency gap",
+              ["Grouping", "n", "d′ M (SD)", "Gap M (SD)"], rows,
+              note="Social conditions only; scored from the eight attribution trials belonging to "
+                   "the inconsistent round. The upper block splits by assigned condition, the "
+                   "lower block by the serial position that round occupied. The gap is the "
+                   "endorsement rate for choice-consistent traits minus the rate for "
+                   "choice-inconsistent traits.",
+              widths=[2.2, 0.6, 1.5, 1.5])
+
+    figure(doc, 4, "The inconsistent round analysed separately",
+           FIG / "figure4_inconsistent.png", width=6.5,
+           note="(a) Discriminability for the applicants seen in the inconsistent round, by "
+                "assigned condition. (b) The same index by the serial position that round "
+                "occupied. (c) The choice-consistency gap on the four consistent rounds and on "
+                "the inconsistent round, by condition. Error bars are 95% confidence intervals. "
+                "Social conditions only.")
 
     # ------------------------------------------------------------ 2.8 trial-level model
-    head(doc, "Trial-Level Analysis", 2)
+    head(doc, "2.8 Trial-level analysis", 2)
     para(doc, "Collapsing 32 trials into two discriminability scores discards information. A "
               "logistic model fitted to the trials themselves, clustered on participant, "
-              "recovers the effect more precisely (Table 7).")
+              "recovers the effect more precisely (Table 8).")
     gee = {g["term"]: g for g in R["gee"]}
     labels = {"Intercept": "Intercept", "chosen_c": "Applicant (chosen)",
               "valence_c": "Trait valence (positive)", "ver_c": "Verification",
@@ -857,7 +973,7 @@ def build() -> Path:
     rows = [[labels[t], f2(g["b"]), f2(g["se"]), f2(g["z"]), pv(g["p"]).replace("= ", ""),
              f2(g["or_"]), ci(g["ci_low"], g["ci_high"])]
             for t, g in gee.items()]
-    apa_table(doc, 7, "Logistic Generalised Estimating Equation on Trial-Level “Yes” Responses",
+    apa_table(doc, 8, "Logistic generalised estimating equation on trial-level “yes” responses",
               ["Effect", "b", "SE", "z", "p", "OR", "95% CI"], rows,
               note="Exchangeable working correlation clustered on participant; 9,824 trials from "
                    "307 participants in the social conditions, four consistent rounds. Predictors "
@@ -879,7 +995,7 @@ def build() -> Path:
                 f"{f2(three['or_'], 1)} times higher under verification than without it.", "")])
 
     # ------------------------------------------------------------------ 2.9 latencies
-    head(doc, "Response Latencies", 2)
+    head(doc, "2.9 Response latencies", 2)
     la = R["latency_applicant"]; lc = R["latency_consistency"]
     lw = get(R["latency_anova"], "within"); lv = get(R["latency_anova"], "verification")
     lvi = get(R["latency_anova"], "within × verification")
@@ -896,7 +1012,7 @@ def build() -> Path:
                "measurably change how quickly they are retrieved in this task."])
 
     # -------------------------------------------------- 2.10 social vs informational
-    head(doc, "Social Versus Informational Verification", 2)
+    head(doc, "2.10 Social versus informational verification", 2)
     sa_v = get(R["source_anova"], "verification")
     sa_s = get(R["source_anova"], "ver_source")
     sa_i = get(R["source_anova"], "verification × ver_source")
@@ -917,7 +1033,7 @@ def build() -> Path:
                "a dedicated study rather than a conclusion."])
 
     # ------------------------------------------------------------- 2.11 control arm
-    head(doc, "The No-Feedback Control", 2)
+    head(doc, "2.11 The no-feedback control", 2)
     ct = R["control"]
     rich(doc, [f"The control condition establishes that consolidation does not require feedback "
                f"at all: with no partner and no performance information, discriminability was "
@@ -939,7 +1055,7 @@ def build() -> Path:
               "them down. Being contradicted by an ostensibly objective test undermined "
               "consolidation relative to receiving no information at all, whereas being "
               "contradicted by a person did not.")
-    figure(doc, 5, "Overall Consolidation by Feedback Source, With the No-Feedback Control",
+    figure(doc, 5, "Overall consolidation by feedback source, with the no-feedback control",
            FIG / "figure5_source.png", width=5.1,
            note="Social and informational arms are restricted to the middle sequence position "
                 "and all arms are scored on a trial-count-matched basis, so that they are "
@@ -947,10 +1063,10 @@ def build() -> Path:
                 "confidence intervals.")
 
     # ---------------------------------------------- 2.12 association with shared reality
-    head(doc, "Is Consolidation Driven by Felt Shared Reality?", 2)
+    head(doc, "2.12 Is consolidation driven by felt shared reality?", 2)
     para(doc, "The theoretical account behind this paradigm holds that verification consolidates "
               "impressions because it creates a sense of shared reality with the partner. This "
-              "sample does not support that mechanism (Table 8).")
+              "sample does not support that mechanism (Table 9).")
     name = {"dprime_overall": "Overall d′", "dprime_chosen": "d′ chosen",
             "dprime_notchosen": "d′ non-chosen", "srt": "Shared reality (SR-T)",
             "trust": "Epistemic trust", "relmot": "Relational motivation",
@@ -958,7 +1074,7 @@ def build() -> Path:
     rows = [[f"{name[c['x']]} – {name[c['y']]}",
              f"{nolead(c['r'], 3)} {ci(c['ci_low'], c['ci_high'], 3, False)}", c["n"],
              nolead(c["p"], 3), nolead(c["p_holm"], 3)] for c in R["correlations"]]
-    apa_table(doc, 8, "Correlations Between Consolidation and the Relational Measures",
+    apa_table(doc, 9, "Correlations between consolidation and the relational measures",
               ["Variables", "r [95% CI]", "n", "p", "p (Holm)"], rows,
               note="Social conditions only. Holm correction applied across the seven tests shown.",
               widths=[2.3, 1.8, 0.5, 0.7, 0.9])
@@ -988,7 +1104,7 @@ def build() -> Path:
                 f"most aligned were not the ones whose impressions consolidated most. On this "
                 f"evidence the felt sense of shared reality is a parallel consequence of "
                 f"agreement rather than the route through which agreement shapes impressions.", "")])
-    figure(doc, 6, "Overall Consolidation as a Function of Self-Reported Shared Reality",
+    figure(doc, 6, "Overall consolidation as a function of self-reported shared reality",
            FIG / "figure6_scatter.png", width=4.3,
            note="Social conditions only. Points are jittered horizontally to reduce "
                 "overplotting. The regression line is fitted across the full social sample; the "
@@ -996,9 +1112,9 @@ def build() -> Path:
                 "is not accompanied by separation along the y-axis.")
 
     # ---------------------------------------------------------------- 2.13 robustness
-    head(doc, "Robustness and Data-Quality Checks", 2)
+    head(doc, "2.13 Robustness and data-quality checks", 2)
     rb = R["robustness"]
-    head(doc, "Suspicion About the Partner", 3)
+    head(doc, "Suspicion about the partner", 3)
     rich(doc, [f"Only {rb['believers']['n']} participants in the social arms "
                f"({f2(rb['believers']['pct'], 1)}%) said they believed the partner was genuine. "
                f"Following the source paradigm, suspicion was not an exclusion criterion. "
@@ -1009,7 +1125,7 @@ def build() -> Path:
                ". The low credibility rate is nonetheless the most serious limitation of the "
                "dataset and is likely to attenuate every effect reported here."])
 
-    head(doc, "Prior Recruitment Experience", 3)
+    head(doc, "Prior recruitment experience", 3)
     ed = {int(r["hiring_experience"]): r for r in rb["experience_desc"]}
     rich(doc, [f"A substantial minority ({d['hiring_experience_n']} participants) reported hiring "
                f"experience. Consolidation did not differ between those with and without it "
@@ -1021,7 +1137,7 @@ def build() -> Path:
                ("t", rb["experience_excluded"]),
                ". Retaining them is therefore not consequential for any conclusion drawn here."])
 
-    head(doc, "Covariate Adjustment and Differential Attrition", 3)
+    head(doc, "Covariate adjustment and differential attrition", 3)
     rich(doc, ["The verification effect survives adjustment for age, gender, prior hiring "
                "experience and device type, ", ("F", rb["covariate_adjusted"]), "."])
     att = rb["attrition"]
@@ -1039,7 +1155,7 @@ def build() -> Path:
 
     # ===================================================================== 3. SUMMARY
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-    head(doc, "Summary of Findings", 1)
+    head(doc, "3. Summary of findings", 1)
     for b in [
         "The manipulations worked. Recall of partner agreement separated the conditions almost "
         "perfectly, and social verification produced very large effects on shared reality, "
@@ -1055,9 +1171,20 @@ def build() -> Path:
         f"{f2(R['verification_overall']['d'])}, and at trial level, OR = "
         f"{f2(R['gee'][-1]['or_'])}, p = {nolead(R['gee'][-1]['p'], 3)}. Its magnitude matches "
         f"the small-to-medium effects reported for this paradigm.",
-        "Restricting the index to the four consistent rounds matters. The trials belonging to "
-        "the inconsistent round carry no verification signal, so including them attenuates the "
-        "estimate without changing what is measured.",
+        f"The inconsistent round confirms the boundary of the effect. Its applicants were "
+        f"consolidated just as strongly on the choice itself (gap "
+        f"M = {nolead(R['inconsistent']['gap_vs_zero']['m'], 3)}, "
+        f"p < .001), but the assigned condition left no mark on them, "
+        f"d = {f2(R['inconsistent']['verification_dprime']['d'])}, "
+        f"p = {nolead(R['inconsistent']['verification_dprime']['p'], 3)}. The manipulation "
+        f"reaches the rounds it was delivered on, and only those.",
+        f"Serial position matters within that round. Applicants met in round 1 were consolidated "
+        f"least (d′ = {f2([r for r in R['inconsistent']['desc_seq_pooled'] if r['sequence'] == 'first'][0]['mean'])}) "
+        f"and those met in round 3 most "
+        f"(d′ = {f2([r for r in R['inconsistent']['desc_seq_pooled'] if r['sequence'] == 'middle'][0]['mean'])}), "
+        f"F(2, 301) = {f2(get(R['inconsistent']['anova'], 'sequence')['F'])}, "
+        f"p = {nolead(get(R['inconsistent']['anova'], 'sequence')['p'], 3)} — a primacy "
+        f"disadvantage that the pooled index cannot show.",
         "Sequence position does not matter. No main effect, no interaction — even though the "
         "repeated slider shows that participants registered the odd round strongly at the time. "
         "The task appears to integrate the balance of agreement, not its order.",
@@ -1070,7 +1197,7 @@ def build() -> Path:
     ]:
         bullet(doc, b)
 
-    head(doc, "Points to Weigh Before Writing This Up", 2)
+    head(doc, "3.1 Points to weigh before writing this up", 2)
     for b in [
         f"Only {f2(rb['believers']['pct'], 1)}% of participants in the social arms believed the "
         f"partner was real. This is the dataset's central vulnerability and should be addressed "
@@ -1083,6 +1210,10 @@ def build() -> Path:
         "The sequence null is clean and well-powered for anything but small effects, and paired "
         "with the trajectory data it makes a genuine point about how episodic disagreement is "
         "integrated. It is a publishable null rather than a failed manipulation.",
+        "Whether consolidation follows the feedback of each individual round or the balance "
+        "across the session cannot be settled here: the two predictors are confounded by design, "
+        "because four of the five rounds always match the condition. A follow-up varying the "
+        "number of deviating rounds would separate them.",
         "The informational-versus-social comparison was not designed as a full factorial — the "
         "informational arms exist only at the middle position — so the apparent superiority of "
         "impersonal feedback is a lead for a dedicated study, not a conclusion.",
@@ -1116,7 +1247,7 @@ def build() -> Path:
         p.paragraph_format.left_indent = Inches(0.5)
         p.paragraph_format.space_after = Pt(6)
         run = p.add_run(r_)
-        run.font.name = "Times New Roman"; run.font.size = Pt(12)
+        run.font.name = SERIF; run.font.size = Pt(12)
 
     italicise_symbols(doc)
 

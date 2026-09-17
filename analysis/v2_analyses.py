@@ -237,44 +237,84 @@ def main() -> None:
         for c in ["chosen_pos", "chosen_neg", "notchosen_pos", "notchosen_neg"]
     }
 
-    # ----------------------------------- 7. the correction itself: 4 vs 5 rounds
-    R["correction"] = dict(
-        desc=dict(
-            corrected=dict(m=float(social["dprime_overall"].mean()),
-                           sd=float(social["dprime_overall"].std(ddof=1))),
-            uncorrected=dict(m=float(social["dprime_overall_all5"].mean()),
-                             sd=float(social["dprime_overall_all5"].std(ddof=1)))),
-        paired=paired(social["dprime_overall"], social["dprime_overall_all5"]),
-        r=corr_ci(social["dprime_overall"], social["dprime_overall_all5"]),
-        verification_corrected=R["verification_overall"],
-        verification_uncorrected=welch(social.loc[social["verification"] == "yes", "dprime_overall_all5"],
-                                       social.loc[social["verification"] == "no", "dprime_overall_all5"]),
-    )
-    unc = mixed_2level(social, "dprime_chosen_all5", "dprime_notchosen_all5", ["verification", "sequence"])
-    R["correction"]["anova_uncorrected"] = anova_records(unc["table"])
-    # The dropped trials in their own right: are they answered differently?
-    odd_tr = T[(~T["consistent_round"]) & T["response_id"].isin(social["response_id"])]
-    con_tr = T[T["consistent_round"] & T["response_id"].isin(social["response_id"])]
-    R["correction"]["dropped_trials"] = dict(
-        n_dropped=int(len(odd_tr)), n_kept=int(len(con_tr)),
-        consistent_rate_dropped=float(odd_tr.groupby("response_id").apply(
-            lambda g: (g.loc[g["choice_consistent"] == 1, "yes"].mean()
-                       - g.loc[g["choice_consistent"] == 0, "yes"].mean())).mean()),
-        consistent_rate_kept=float(con_tr.groupby("response_id").apply(
-            lambda g: (g.loc[g["choice_consistent"] == 1, "yes"].mean()
-                       - g.loc[g["choice_consistent"] == 0, "yes"].mean())).mean()),
-    )
-    gap_by = lambda f: f.groupby("response_id").apply(  # noqa: E731
-        lambda g: (g.loc[g["choice_consistent"] == 1, "yes"].mean()
-                   - g.loc[g["choice_consistent"] == 0, "yes"].mean())).rename("gap")
-    gap_cmp = pd.concat([gap_by(odd_tr).rename("dropped"), gap_by(con_tr).rename("kept")], axis=1).dropna()
-    gap_cmp = gap_cmp.join(social.set_index("response_id")["verification"])
-    R["correction"]["dropped_vs_kept"] = paired(gap_cmp["kept"], gap_cmp["dropped"])
-    R["correction"]["dropped_vs_kept_by_condition"] = {
-        v: paired(g["kept"], g["dropped"]) for v, g in gap_cmp.groupby("verification", observed=True)}
-    R["correction"]["dropped_trials_verification"] = welch(
-        gap_cmp.loc[gap_cmp["verification"] == "yes", "dropped"],
-        gap_cmp.loc[gap_cmp["verification"] == "no", "dropped"])
+    # ------------------------------- 7. the inconsistent round analysed in its own right
+    inc = {}
+    inc["desc"] = descriptives(social, "dprime_overall_inc", ["verification"]).to_dict("records")
+    inc["desc_seq"] = descriptives(social, "dprime_overall_inc",
+                                   ["verification", "sequence"]).to_dict("records")
+    inc["desc_gap"] = descriptives(social, "gap_inc", ["verification"]).to_dict("records")
+    inc["within_applicant"] = paired(social["dprime_chosen_inc"], social["dprime_notchosen_inc"])
+    inc["gap_vs_zero"] = _one_sample(social["gap_inc"])
+    inc["verification_dprime"] = welch(social.loc[social["verification"] == "yes", "dprime_overall_inc"],
+                                       social.loc[social["verification"] == "no", "dprime_overall_inc"])
+    inc["verification_gap"] = welch(social.loc[social["verification"] == "yes", "gap_inc"],
+                                    social.loc[social["verification"] == "no", "gap_inc"])
+    tbl, _ = type3_anova(social.rename(columns={"dprime_overall_inc": "_dv"}),
+                         "_dv ~ C(verification, Sum) * C(sequence, Sum)")
+    inc["anova"] = anova_records(tbl)
+    inc["desc_seq_pooled"] = descriptives(social, "dprime_overall_inc", ["sequence"]).to_dict("records")
+    inc["seq_contrasts"] = {
+        f"{a}_vs_{b}": welch(social.loc[social["sequence"] == a, "dprime_overall_inc"],
+                             social.loc[social["sequence"] == b, "dprime_overall_inc"])
+        for a, b in [("middle", "first"), ("last", "first"), ("middle", "last")]}
+
+    # Round type x condition. Under verification the consistent rounds are the agreeing
+    # ones and the inconsistent round is the disagreement; under no verification the
+    # mapping reverses. A crossover therefore means that the feedback of a given round
+    # governs how the applicants seen in THAT round are later described.
+    rt = social[["response_id", "verification", "sequence", "gap", "gap_inc",
+                 "dprime_overall", "dprime_overall_inc"]].dropna()
+    inc["roundtype_anova_gap"] = anova_records(
+        mixed_2level(rt, "gap", "gap_inc", ["verification"])["table"])
+    inc["roundtype_anova_dprime"] = anova_records(
+        mixed_2level(rt, "dprime_overall", "dprime_overall_inc", ["verification"])["table"])
+    inc["roundtype_simple"] = {
+        v: paired(g["gap"], g["gap_inc"]) for v, g in rt.groupby("verification", observed=True)}
+    # Re-expressed as the feedback the round itself carried.
+    agree = pd.concat([rt.loc[rt["verification"] == "yes", "gap"],
+                       rt.loc[rt["verification"] == "no", "gap_inc"]])
+    disagree = pd.concat([rt.loc[rt["verification"] == "yes", "gap_inc"],
+                          rt.loc[rt["verification"] == "no", "gap"]])
+    inc["by_round_feedback"] = dict(
+        agree_m=float(agree.mean()), agree_sd=float(agree.std(ddof=1)), agree_n=int(len(agree)),
+        disagree_m=float(disagree.mean()), disagree_sd=float(disagree.std(ddof=1)),
+        disagree_n=int(len(disagree)))
+
+    # Trial-level model on the inconsistent round alone.
+    tr_i = T[(~T["consistent_round"]) & T["response_id"].isin(social["response_id"])].merge(
+        social[["response_id", "verification"]], on="response_id")
+    for frame in (tr_i,):
+        frame["chosen_c"] = np.where(frame["chosen"], 0.5, -0.5)
+        frame["valence_c"] = np.where(frame["valence"] == "positive", 0.5, -0.5)
+        frame["ver_c"] = np.where(frame["verification"] == "yes", 0.5, -0.5)
+    g_i = smf.gee("yes ~ chosen_c * valence_c * ver_c", groups="response_id", data=tr_i,
+                  family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
+    inc["gee"] = [dict(term=t, b=float(g_i.params[t]), se=float(g_i.bse[t]), z=float(g_i.tvalues[t]),
+                       p=float(g_i.pvalues[t]), or_=float(np.exp(g_i.params[t])),
+                       ci_low=float(np.exp(g_i.conf_int().loc[t, 0])),
+                       ci_high=float(np.exp(g_i.conf_int().loc[t, 1])))
+                  for t in g_i.params.index]
+
+    # Trial-level model on all social trials, with the feedback of the round itself as a
+    # predictor alongside the condition, separating a local from a global account.
+    tr_all = T[T["response_id"].isin(social["response_id"])].merge(
+        social[["response_id", "verification"]], on="response_id")
+    tr_all["chosen_c"] = np.where(tr_all["chosen"], 0.5, -0.5)
+    tr_all["valence_c"] = np.where(tr_all["valence"] == "positive", 0.5, -0.5)
+    tr_all["ver_c"] = np.where(tr_all["verification"] == "yes", 0.5, -0.5)
+    tr_all["agree_c"] = np.where(tr_all["ver_trial"] == "Y", 0.5, -0.5)
+    g_a = smf.gee("yes ~ chosen_c * valence_c * (ver_c + agree_c)", groups="response_id",
+                  data=tr_all, family=sm.families.Binomial(),
+                  cov_struct=sm.cov_struct.Exchangeable()).fit()
+    inc["gee_roundfeedback"] = [
+        dict(term=t, b=float(g_a.params[t]), se=float(g_a.bse[t]), z=float(g_a.tvalues[t]),
+             p=float(g_a.pvalues[t]), or_=float(np.exp(g_a.params[t])),
+             ci_low=float(np.exp(g_a.conf_int().loc[t, 0])),
+             ci_high=float(np.exp(g_a.conf_int().loc[t, 1])))
+        for t in g_a.params.index]
+    inc["n_trials_inc"] = int(len(tr_i))
+    inc["latency"] = paired(social["rt_chosen_inc"], social["rt_notchosen_inc"])
+    R["inconsistent"] = inc
 
     # ------------------------------------------------- 8. trial-level logistic GEE
     tr = T[T["consistent_round"] & T["response_id"].isin(social["response_id"])].merge(

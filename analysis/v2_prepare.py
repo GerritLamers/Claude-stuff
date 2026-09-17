@@ -8,7 +8,9 @@ Two things distinguish this preparation from any earlier one:
     is restricted to the FOUR hiring rounds whose feedback was CONSISTENT with the
     assigned condition. The single inconsistent round (``incPos``) contributes eight
     attribution trials -- two per applicant-type x valence cell -- that carry feedback of
-    the opposite sign to the manipulation. Those trials are dropped.
+    the opposite sign to the manipulation. Those trials are dropped from the main index
+    and scored separately (suffix ``_inc``), so that the round can be analysed in its
+    own right.
 
 2.  Only participants who report English as their first language are retained.
     Prior recruitment experience is NOT an exclusion criterion here; it is carried
@@ -260,14 +262,17 @@ def main() -> None:
 
     consistent = trials[trials["consistent_round"]]
     sdt_c = score_sdt(consistent, "")           # primary: four consistent rounds
-    sdt_all = score_sdt(trials, "_all5")        # comparison: all five rounds
+    # The inconsistent round on its own: eight trials, two per applicant-type x valence
+    # cell. Coarse by construction, so it is read alongside the proportion-based index
+    # and the trial-level model rather than on its own.
+    sdt_inc = score_sdt(trials[~trials["consistent_round"]], "_inc")
+    rt_inc = score_latencies(trials[~trials["consistent_round"]], "_inc")
     # Round 3 dropped for everyone. For the six social and two informational arms whose
     # inconsistent round is round 3 this is identical to the primary scoring; for the
     # control, which has no inconsistent round, it supplies a trial-count-matched score
     # so that control-vs-feedback contrasts are not confounded with cell size.
     sdt_d3 = score_sdt(trials[trials["hiring_trial"] != 3], "_drop3")
     rt_c = score_latencies(consistent, "")
-    rt_all = score_latencies(trials, "_all5")
 
     p = kept.rename(columns={"ResponseId": "response_id"}).copy()
     for name, items in SCALES.items():
@@ -292,7 +297,7 @@ def main() -> None:
                       + " " + p["participantMessage"].astype(str)).str.strip()
     p["recorded"] = pd.to_datetime(p["RecordedDate"])
 
-    for frame in (sdt_c, sdt_all, sdt_d3, rt_c, rt_all):
+    for frame in (sdt_c, sdt_inc, sdt_d3, rt_c, rt_inc):
         p = p.merge(frame, on="response_id", how="left")
 
     keep_cols = [
