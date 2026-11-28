@@ -10,6 +10,7 @@ Running it writes:
   qualtrics/sos_question.js         the JavaScript inside the SOS question (readable copy)
   qualtrics/ios_question.js         the JavaScript inside each IOS question (readable copy)
   SURVEY_TEXT.md                    every page as participants see it (for ethics and review)
+  preview/SOS_study_preview.html    click-through preview of both waves (no Qualtrics needed)
   codebook.csv                      every exported variable, with scoring information
 
 Usage:  python3 build_qualtrics.py
@@ -908,7 +909,66 @@ def codebook_rows():
 
 
 # =============================================================================
-# 7. MAIN
+# 7. CLICK-THROUGH PREVIEW (a single HTML file, no Qualtrics needed)
+# =============================================================================
+
+def export_vars(pages):
+    """Column names as Qualtrics exports them, in page order."""
+    cols = []
+    for p in pages:
+        for q in p['questions']:
+            if q['kind'] == 'DB':
+                continue
+            if q['kind'] == 'Matrix':
+                cols += q['item_tags'] or ['%s_%d' % (q['tag'], i + 1) for i in range(len(q['items']))]
+            elif q['kind'] == 'MC' and q['multi']:
+                cols += ['%s_%d' % (q['tag'], i + 1) for i in range(len(q['choices']))]
+            else:
+                cols.append(q['tag'])
+                cols += ['%s_%d_TEXT' % (q['tag'], j) for j in sorted(q.get('text_entry', ()))]
+    return cols
+
+
+def preview_pages(pages):
+    out = []
+    for p in pages:
+        qs = []
+        for q in p['questions']:
+            d = {k: q.get(k) for k in ('kind', 'tag', 'text', 'horizontal', 'multi', 'force', 'js', 'multiline')}
+            d['show_if'] = list(q['show_if']) if q.get('show_if') else None
+            d['choices'] = [list(c) for c in q.get('choices', [])]
+            d['text_entry'] = sorted(q.get('text_entry', ()))
+            d['exclusive'] = sorted(q.get('exclusive', ()))
+            if q['kind'] == 'Matrix':
+                d['items'] = q['items']
+                d['answers'] = [list(a) for a in q['answers']]
+                d['item_tags'] = q['item_tags'] or ['%s_%d' % (q['tag'], i + 1) for i in range(len(q['items']))]
+            qs.append(d)
+        out.append({'name': p['name'], 'questions': qs})
+    return out
+
+
+def preview_html():
+    template = open(os.path.join(HERE, 'preview_template.html'), encoding='utf-8').read()
+    pages = {w: build_pages(w) for w in (1, 2)}
+    sos = {k: SOS_TEXT[k] for k in ('intro', 'prompt', 'counter', 'start')}
+    sos['sr'] = SOS_TEXT['sr']['instruction']
+    sos['neutral'] = SOS_TEXT['neutral']['instruction']
+    data = {
+        'waves': {str(w): preview_pages(pages[w]) for w in (1, 2)},
+        'vars': {str(w): export_vars(pages[w]) for w in (1, 2)},
+        'sos': sos,
+        'cats': [dict(id=c['id'], quadrant=c['quadrant'], short=c['short'], phrase=c['phrase']) for c in CATEGORIES],
+        'iosDist': ios_distances(),
+        'sosFields': sos_fields(),
+    }
+    js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    lib = open(LIB, encoding='utf-8').read()
+    return template.replace('%LIBRARY%', lib).replace('%DATA%', js)
+
+
+# =============================================================================
+# 8. MAIN
 # =============================================================================
 
 def main():
@@ -926,6 +986,10 @@ def main():
         f.write(ios_question_js())
     with open(os.path.join(HERE, 'SURVEY_TEXT.md'), 'w', encoding='utf-8') as f:
         f.write(survey_markdown(1) + '\n\n' + survey_markdown(2))
+    os.makedirs(os.path.join(HERE, 'preview'), exist_ok=True)
+    with open(os.path.join(HERE, 'preview', 'SOS_study_preview.html'), 'w', encoding='utf-8') as f:
+        f.write(preview_html())
+    print('wrote preview/SOS_study_preview.html (open in any browser to click through the study)')
     rows = codebook_rows()
     with open(os.path.join(HERE, 'codebook.csv'), 'w', encoding='utf-8', newline='') as f:
         wtr = csv.DictWriter(f, fieldnames=['wave', 'page', 'variable', 'label', 'text', 'values', 'note'])

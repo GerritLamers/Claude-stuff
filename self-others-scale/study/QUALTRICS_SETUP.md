@@ -4,6 +4,13 @@ All survey files are generated from `build_qualtrics.py`. **Change texts there, 
 `python3 build_qualtrics.py` again and re-import. That way the Qualtrics survey, `SURVEY_TEXT.md` and `codebook.csv`
 stay identical.
 
+## 0. Click through the study without Qualtrics
+
+Open `preview/SOS_study_preview.html` in any browser, on desktop or phone. It contains both waves with the same pages,
+display logic, piped initials, picture tasks and required-answer checks as the Qualtrics files. It is generated from
+the same specification. A bar at the top lets you pick the wave and the wording condition. At the end it shows the
+data row the Qualtrics export would contain (same column names as `codebook.csv`). Nothing is saved or sent.
+
 ## 1. Before importing
 
 1. Paste the **SR-G items** into `SRG_ITEMS` in `build_qualtrics.py`. The build prints a warning while
