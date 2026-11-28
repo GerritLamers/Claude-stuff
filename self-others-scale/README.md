@@ -17,6 +17,8 @@ Smollan, 1992) and built for online studies such as Prolific.
 
 Earlier circles stay visible but can't be dragged. Each circle can only move within its own quadrant.
 
+Theoretical background (related instruments, what is new, and the main threat to validity): [`BACKGROUND.md`](BACKGROUND.md).
+
 ## Files
 
 | File                    | What it is                                                                            |
