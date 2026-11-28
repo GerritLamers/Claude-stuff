@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self and Others Scale</title>
+<style>
+  html, body { margin: 0; background: #fff; color: #000; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 28px 16px 56px;
+  }
+  .screen { max-width: 560px; margin: 0 auto; }
+  .screen[hidden] { display: none; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 18px; text-align: center; }
+  .screen p { font-size: 16px; line-height: 1.55; margin: 0 0 14px; }
+  .center { text-align: center; }
+  .btn {
+    font: inherit; font-size: 16px; padding: 10px 28px; min-width: 110px;
+    border: 2px solid #000; background: #fff; color: #000; border-radius: 4px; cursor: pointer;
+  }
+  .btn:hover, .btn:focus-visible { background: #000; color: #fff; outline: none; }
+  .actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  a { color: #000; }
+  pre {
+    font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all;
+    border: 1px dashed #000; padding: 10px; max-height: 320px; overflow: auto; text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Instructions -->
+<div id="intro" class="screen">
+  <h1>Self and others</h1>
+  <p>On the next pages you will see a square with a circle in the middle labelled <strong>Self</strong>. This circle represents you.</p>
+  <p>You will be asked about four people, one at a time: the person closest to you among</p>
+  <p style="padding-left:1.2em">1. your partner or the people you live with,<br>
+     2. your friends,<br>
+     3. your family, and<br>
+     4. the people from work or other parts of your life.</p>
+  <p>Each person appears as a circle in a corner of the square. Drag the circle towards Self to show how much you and this person share the same thoughts, feelings and view of the world. The closer you place the circle to Self, the more you share. The circles may overlap.</p>
+  <p>If there is no one in a category, tick the box below the square.</p>
+  <div class="actions"><button id="start" class="btn" type="button">Start</button></div>
+</div>
+
+<!-- 2. The measure -->
+<div id="task" class="screen" hidden></div>
+
+<!-- 3. End -->
+<div id="end" class="screen center" hidden>
+  <p id="end-msg"></p>
+  <div id="end-actions" class="actions"></div>
+  <div id="debug-out" hidden>
+    <p style="margin-top:28px"><strong>Debug output</strong> (only visible with <code>?debug=1</code>)</p>
+    <pre id="debug-csv"></pre>
+    <pre id="debug-json"></pre>
+  </div>
+</div>
+
+<script src="self-others-scale.js"></script>
+<script>
+/* =========================================================================
+ * STUDY CONFIGURATION: edit these values for your study.
+ * ========================================================================= */
+var CONFIG = {
+  // Prolific completion code. When set, participants are sent back to
+  // Prolific automatically after finishing (e.g. 'C1A2B3C4').
+  prolificCompletionCode: '',
+
+  // Where to save the data. Choose one (or neither, for piloting):
+  //  - DataPipe (https://pipe.jspsych.org) saves one file per participant
+  //    to your OSF project. Paste the experiment ID it gives you here.
+  datapipeExperimentID: '',
+  //  - Any URL of your own that accepts a POST request with JSON.
+  dataEndpoint: '',
+  // File format for DataPipe: 'csv' (one row per participant) or 'json' (full detail).
+  dataFormat: 'csv',
+
+  // Measure settings (see README.md for all options).
+  scale: {
+    order: 'fixed',             // 'fixed' or 'random' presentation order of the four categories
+    constrainToDiagonal: false, // true = circles only slide along the line from corner to Self
+    showPrevious: true,         // earlier placed circles stay visible
+    allowBack: true,
+    allowNotApplicable: true,
+    requireMove: true
+  }
+};
+/* ========================================================================= */
+
+(function () {
+  'use strict';
+  var params = new URLSearchParams(window.location.search);
+  var DEBUG = params.get('debug') === '1' || params.get('debug') === 'true';
+  var participant = {
+    prolific_pid: params.get('PROLIFIC_PID') || '',
+    study_id: params.get('STUDY_ID') || '',
+    session_id: params.get('SESSION_ID') || ''
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var inProgress = false;
+
+  function show(id) {
+    ['intro', 'task', 'end'].forEach(function (s) { $(s).hidden = s !== id; });
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('beforeunload', function (e) {
+    if (inProgress && !DEBUG) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  $('start').addEventListener('click', function () {
+    show('task');
+    inProgress = true;
+    var opts = Object.assign({}, CONFIG.scale, { debug: DEBUG, onComplete: onComplete });
+    SelfOthersScale.create($('task'), opts);
+  });
+
+  function onComplete(data) {
+    inProgress = false;
+    data.participant = participant;
+    data.user_agent = navigator.userAgent;
+    data.viewport = { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio || 1 };
+
+    var flat = Object.assign({
+      PROLIFIC_PID: participant.prolific_pid,
+      STUDY_ID: participant.study_id,
+      SESSION_ID: participant.session_id
+    }, SelfOthersScale.toFlat(data));
+    var csv = SelfOthersScale.toCSV(flat);
+    window.SOS_RESULT = { data: data, flat: flat, csv: csv }; // handy for testing in the console
+
+    show('end');
+    if (DEBUG) {
+      $('debug-out').hidden = false;
+      $('debug-csv').textContent = csv;
+      $('debug-json').textContent = JSON.stringify(data, null, 2);
+      addButton('Download CSV', function () { download(csv, fileName('csv'), 'text/csv'); });
+      addButton('Download JSON', function () { download(JSON.stringify(data, null, 2), fileName('json'), 'application/json'); });
+    }
+    save(data, csv);
+  }
+
+  function save(data, csv) {
+    var req = buildRequest(data, csv);
+    if (!req) { done(); return; }
+    $('end-msg').textContent = 'Saving your responses…';
+    var attempt = 0;
+    (function tryOnce() {
+      attempt++;
+      fetch(req.url, { method: 'POST', headers: req.headers, body: req.body })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(); })
+        .catch(function (err) {
+          console.error('Saving failed (attempt ' + attempt + '):', err);
+          if (attempt < 3) setTimeout(tryOnce, 1000 * attempt);
+          else failed(tryOnce);
+        });
+    })();
+  }
+
+  function buildRequest(data, csv) {
+    var headers = { 'Content-Type': 'application/json', 'Accept': '*/*' };
+    if (CONFIG.datapipeExperimentID) {
+      var asCsv = CONFIG.dataFormat !== 'json';
+      return {
+        url: 'https://pipe.jspsych.org/api/data/',
+        headers: headers,
+        body: JSON.stringify({
+          experimentID: CONFIG.datapipeExperimentID,
+          filename: fileName(asCsv ? 'csv' : 'json'),
+          data: asCsv ? csv : JSON.stringify(data)
+        })
+      };
+    }
+    if (CONFIG.dataEndpoint) {
+      return { url: CONFIG.dataEndpoint, headers: headers, body: JSON.stringify(data) };
+    }
+    return null;
+  }
+
+  function fileName(ext) {
+    var id = participant.prolific_pid || 'anon';
+    var stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    var rand = Math.random().toString(36).slice(2, 8);
+    return (DEBUG ? 'debug_' : '') + 'sos_' + id + '_' + stamp + '_' + rand + '.' + ext;
+  }
+
+  function prolificUrl() {
+    return 'https://app.prolific.com/submissions/complete?cc=' + encodeURIComponent(CONFIG.prolificCompletionCode);
+  }
+
+  function done() {
+    ['retry', 'retry-link'].forEach(function (id) { if ($(id)) $(id).remove(); });
+    if (CONFIG.prolificCompletionCode) {
+      $('end-msg').innerHTML = 'Thank you! Your responses have been saved.<br>You will now be returned to Prolific.';
+      var a = document.createElement('a');
+      a.href = prolificUrl(); a.textContent = 'Click here if you are not redirected.';
+      $('end-actions').appendChild(a);
+      if (!DEBUG) setTimeout(function () { window.location.href = prolificUrl(); }, 1500);
+    } else {
+      $('end-msg').textContent = 'Thank you! Your responses have been recorded. You can now close this window.';
+    }
+  }
+
+  function failed(retry) {
+    $('end-msg').textContent = 'Sorry, we could not save your responses. Please check your internet connection and try again.';
+    if ($('retry')) return; // buttons already shown after an earlier failure
+    var b = addButton('Try again', function () {
+      $('end-msg').textContent = 'Saving your responses…';
+      retry();
+    });
+    b.id = 'retry';
+    if (CONFIG.prolificCompletionCode) {
+      var a = document.createElement('a');
+      a.href = prolificUrl(); a.textContent = 'Return to Prolific';
+      a.id = 'retry-link'; a.style.alignSelf = 'center';
+      $('end-actions').appendChild(a);
+    }
+  }
+
+  function addButton(label, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = label;
+    b.addEventListener('click', onClick);
+    $('end-actions').appendChild(b);
+    return b;
+  }
+
+  function download(text, name, type) {
+    var url = URL.createObjectURL(new Blob([text], { type: type }));
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+})();
+</script>
+</body>
+</html>
