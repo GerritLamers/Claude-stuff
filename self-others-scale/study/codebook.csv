@@ -1,0 +1,276 @@
+wave,page,variable,label,text,values,note
+T1,Consent,consent,Consent,Do you agree to take part?,1=I have read the information above and agree to take part.,
+T1,People,has_partner,Has a person: partner,"1. Your partner, or someone you live with / Do you have a partner, or do you live with someone?","1=Yes; 2=No (no partner, and I live alone)",
+T1,People,name_partner,Initials/nickname: partner,"Initials or a nickname of the one person in this group you feel closest to (for example, your partner):",text,
+T1,People,has_friends,Has a person: friends,2. Your friends / Do you have at least one friend?,1=Yes; 2=No,
+T1,People,name_friends,Initials/nickname: friends,Initials or a nickname of the friend you feel closest to:,text,
+T1,People,has_family,Has a person: family,"3. Your family / Apart from anyone you named above, is there a family member you are in contact with?",1=Yes; 2=No,
+T1,People,name_family,Initials/nickname: family,Initials or a nickname of the family member you feel closest to:,text,
+T1,People,has_work,Has a person: work,"4. Work, study, or other parts of your life / Apart from the people named above, is there someone from your work, study, or another part of your life (for example, a colleague, fellow student, neighbour or team mate)?",1=Yes; 2=No,
+T1,People,name_work,Initials/nickname: work,Initials or a nickname of the person in this group you feel closest to:,text,
+T1,SOS,sos_json,SOS raw data (JSON),Self and Others Scale raw data,text,JSON with all SOS data
+T1,SRG_partner,srg_partner_1,SR-G: partner,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_2,SR-G: partner,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_3,SR-G: partner,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_4,SR-G: partner,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_5,SR-G: partner,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_6,SR-G: partner,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_7,SR-G: partner,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_partner,srg_partner_8,SR-G: partner,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,IOS_partner,ios_partner,IOS: partner,"Which picture best describes your relationship with «initials of partner»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_partner=1
+T1,IOS_partner,contact_partner,Contact frequency: partner,"How often are you in contact with «initials of partner» (in person, by phone, or online)?",6=Every day; 5=Several times a week; 4=About once a week; 3=Several times a month; 2=About once a month; 1=Less than once a month,shown if has_partner=1
+T1,IOS_partner,known_partner,Known for: partner,How long have you known «initials of partner»?,1=Less than 1 year; 2=1–2 years; 3=3–5 years; 4=6–10 years; 5=More than 10 years,shown if has_partner=1
+T1,IOS_partner,reltype_partner,Relationship type: partner,Who is «initials of partner»?,1=My partner or spouse; 2=A family member I live with; 3=A housemate or flatmate; 4=Someone else I live with,shown if has_partner=1
+T1,SRG_friends,srg_friends_1,SR-G: friends,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_2,SR-G: friends,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_3,SR-G: friends,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_4,SR-G: friends,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_5,SR-G: friends,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_6,SR-G: friends,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_7,SR-G: friends,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_friends,srg_friends_8,SR-G: friends,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,IOS_friends,ios_friends,IOS: friends,"Which picture best describes your relationship with «initials of friends»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_friends=1
+T1,IOS_friends,contact_friends,Contact frequency: friends,"How often are you in contact with «initials of friends» (in person, by phone, or online)?",6=Every day; 5=Several times a week; 4=About once a week; 3=Several times a month; 2=About once a month; 1=Less than once a month,shown if has_friends=1
+T1,IOS_friends,known_friends,Known for: friends,How long have you known «initials of friends»?,1=Less than 1 year; 2=1–2 years; 3=3–5 years; 4=6–10 years; 5=More than 10 years,shown if has_friends=1
+T1,SRG_family,srg_family_1,SR-G: family,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_2,SR-G: family,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_3,SR-G: family,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_4,SR-G: family,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_5,SR-G: family,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_6,SR-G: family,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_7,SR-G: family,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_family,srg_family_8,SR-G: family,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,IOS_family,ios_family,IOS: family,"Which picture best describes your relationship with «initials of family»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_family=1
+T1,IOS_family,contact_family,Contact frequency: family,"How often are you in contact with «initials of family» (in person, by phone, or online)?",6=Every day; 5=Several times a week; 4=About once a week; 3=Several times a month; 2=About once a month; 1=Less than once a month,shown if has_family=1
+T1,IOS_family,known_family,Known for: family,How long have you known «initials of family»?,1=Less than 1 year; 2=1–2 years; 3=3–5 years; 4=6–10 years; 5=More than 10 years,shown if has_family=1
+T1,IOS_family,reltype_family,Relationship type: family,Who is «initials of family»?,1=My mother or father; 2=My son or daughter; 3=My brother or sister; 4=My grandparent; 5=Another relative (including in-laws),shown if has_family=1
+T1,SRG_work,srg_work_1,SR-G: work,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_2,SR-G: work,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_3,SR-G: work,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_4,SR-G: work,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_5,SR-G: work,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_6,SR-G: work,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_7,SR-G: work,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,SRG_work,srg_work_8,SR-G: work,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T1,IOS_work,ios_work,IOS: work,"Which picture best describes your relationship with «initials of work»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_work=1
+T1,IOS_work,contact_work,Contact frequency: work,"How often are you in contact with «initials of work» (in person, by phone, or online)?",6=Every day; 5=Several times a week; 4=About once a week; 3=Several times a month; 2=About once a month; 1=Less than once a month,shown if has_work=1
+T1,IOS_work,known_work,Known for: work,How long have you known «initials of work»?,1=Less than 1 year; 2=1–2 years; 3=3–5 years; 4=6–10 years; 5=More than 10 years,shown if has_work=1
+T1,IOS_work,reltype_work,Relationship type: work,Where do you know «initials of work» from?,"1=Work; 2=Study or school; 3=Neighbourhood; 4=A club, team or association; 5=A religious community; 6=Online; 7=Somewhere else",shown if has_work=1
+T1,WHO5,who5_1,WHO-5 Well-Being Index,I have felt cheerful and in good spirits.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T1,WHO5,who5_2,WHO-5 Well-Being Index,I have felt calm and relaxed.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T1,WHO5,who5_3,WHO-5 Well-Being Index,I have felt active and vigorous.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T1,WHO5,who5_4,WHO-5 Well-Being Index,I woke up feeling fresh and rested.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T1,WHO5,who5_5,WHO-5 Well-Being Index,My daily life has been filled with things that interest me.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T1,SWLS,swls_1,Satisfaction With Life Scale,In most ways my life is close to my ideal.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T1,SWLS,swls_2,Satisfaction With Life Scale,The conditions of my life are excellent.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T1,SWLS,swls_3,Satisfaction With Life Scale,I am satisfied with my life.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T1,SWLS,swls_attn,Satisfaction With Life Scale,"To show that you are reading carefully, please select ""Slightly disagree"" for this statement.",1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,attention check: correct = 3
+T1,SWLS,swls_4,Satisfaction With Life Scale,So far I have gotten the important things I want in life.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T1,SWLS,swls_5,Satisfaction With Life Scale,"If I could live my life over, I would change almost nothing.",1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T1,UCLA3,ucla3_1,UCLA 3-item Loneliness Scale,How often do you feel that you lack companionship?,1=Hardly ever; 2=Some of the time; 3=Often,
+T1,UCLA3,ucla3_2,UCLA 3-item Loneliness Scale,How often do you feel left out?,1=Hardly ever; 2=Some of the time; 3=Often,
+T1,UCLA3,ucla3_3,UCLA 3-item Loneliness Scale,How often do you feel isolated from others?,1=Hardly ever; 2=Some of the time; 3=Often,
+T1,MLQP,mlqp_1,"Meaning in Life Questionnaire, Presence subscale",I understand my life's meaning.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T1,MLQP,mlqp_2,"Meaning in Life Questionnaire, Presence subscale",My life has a clear sense of purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T1,MLQP,mlqp_3,"Meaning in Life Questionnaire, Presence subscale",I have a good sense of what makes my life meaningful.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T1,MLQP,mlqp_4,"Meaning in Life Questionnaire, Presence subscale",I have discovered a satisfying life purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T1,MLQP,mlqp_5,"Meaning in Life Questionnaire, Presence subscale",My life has no clear purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,reverse-scored
+T1,MSPSS,mspss_1,Multidimensional Scale of Perceived Social Support,There is a special person who is around when I am in need.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_2,Multidimensional Scale of Perceived Social Support,There is a special person with whom I can share my joys and sorrows.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_3,Multidimensional Scale of Perceived Social Support,My family really tries to help me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_4,Multidimensional Scale of Perceived Social Support,I get the emotional help and support I need from my family.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_5,Multidimensional Scale of Perceived Social Support,I have a special person who is a real source of comfort to me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_6,Multidimensional Scale of Perceived Social Support,My friends really try to help me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_7,Multidimensional Scale of Perceived Social Support,I can count on my friends when things go wrong.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_attn,Multidimensional Scale of Perceived Social Support,"Please select ""Mildly agree"" for this statement.",1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,attention check: correct = 5
+T1,MSPSS,mspss_8,Multidimensional Scale of Perceived Social Support,I can talk about my problems with my family.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_9,Multidimensional Scale of Perceived Social Support,I have friends with whom I can share my joys and sorrows.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_10,Multidimensional Scale of Perceived Social Support,There is a special person in my life who cares about my feelings.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_11,Multidimensional Scale of Perceived Social Support,My family is willing to help me make decisions.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,MSPSS,mspss_12,Multidimensional Scale of Perceived Social Support,I can talk about my problems with my friends.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T1,PHQ4,phq4_1,Patient Health Questionnaire-4,"Feeling nervous, anxious or on edge",0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T1,PHQ4,phq4_2,Patient Health Questionnaire-4,Not being able to stop or control worrying,0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T1,PHQ4,phq4_3,Patient Health Questionnaire-4,Little interest or pleasure in doing things,0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T1,PHQ4,phq4_4,Patient Health Questionnaire-4,"Feeling down, depressed, or hopeless",0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T1,CMQ,cmq_1,Conspiracy Mentality Questionnaire,"… many very important things happen in the world, which the public is never informed about.",0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T1,CMQ,cmq_2,Conspiracy Mentality Questionnaire,… politicians usually do not tell us the true motives for their decisions.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T1,CMQ,cmq_3,Conspiracy Mentality Questionnaire,… government agencies closely monitor all citizens.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T1,CMQ,cmq_4,Conspiracy Mentality Questionnaire,… events which superficially seem to lack a connection are often the result of secret activities.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T1,CMQ,cmq_5,Conspiracy Mentality Questionnaire,… there are secret organizations that greatly influence political decisions.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T1,Demographics,dem_age,Age,How old are you (in years)?,text,
+T1,Demographics,dem_gender,Gender,What is your gender?,1=Woman; 2=Man; 3=Non-binary; 4=Prefer to self-describe:; 5=Prefer not to say,
+T1,Demographics,dem_gender_4_TEXT,Gender,free text,,
+T1,Demographics,dem_country,Country of residence,In which country do you currently live?,text,
+T1,Demographics,dem_edu,Education,What is the highest level of education you have completed?,"1=No formal qualifications; 2=Secondary school (e.g. GCSE, high school diploma); 3=Vocational or technical qualification; 4=Some university, no degree; 5=Bachelor's degree; 6=Master's degree; 7=Doctorate; 8=Prefer not to say",
+T1,Demographics,dem_work,Employment,What is your main current activity?,1=Working full-time; 2=Working part-time; 3=Self-employed; 4=Student; 5=Unemployed or looking for work; 6=Retired; 7=Looking after home or family; 8=Unable to work; 9=Other; 10=Prefer not to say,
+T1,Demographics,dem_relstatus,Relationship status,What is your relationship status?,"1=Single; 2=In a relationship, not living together; 3=In a relationship, living together; 4=Married or civil partnership; 5=Separated or divorced; 6=Widowed; 7=Prefer not to say",
+T1,Demographics,dem_living_1,Living situation,I live alone,1=selected,multiple answer
+T1,Demographics,dem_living_2,Living situation,Partner or spouse,1=selected,multiple answer
+T1,Demographics,dem_living_3,Living situation,My children,1=selected,multiple answer
+T1,Demographics,dem_living_4,Living situation,My parents,1=selected,multiple answer
+T1,Demographics,dem_living_5,Living situation,Other family members,1=selected,multiple answer
+T1,Demographics,dem_living_6,Living situation,Housemates or flatmates,1=selected,multiple answer
+T1,Demographics,dem_living_7,Living situation,Other,1=selected,multiple answer
+T1,Demographics,dem_household,Household size,"How many people live in your household, including yourself?",1=1; 2=2; 3=3; 4=4; 5=5; 6=6 or more,
+T1,Demographics,dem_politics,Political orientation,"In politics people sometimes talk of ""left"" and ""right"". Where would you place yourself?",1=1 Left; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7 Right; 8=Don't know / prefer not to say,
+T1,End,serious,Seriousness check,Did you answer this survey attentively and honestly? Your answer does not affect your payment; it only helps us to decide which data to analyse.,"1=Yes, please use my data; 2=No, please do not use my data",
+T1,End,comments,Comments,Do you have any comments about this survey? (optional),text,
+T2,Consent,consent,Consent,Do you agree to take part?,1=I have read the information above and agree to take part.,
+T2,People,has_partner,Has a person: partner,"1. Your partner, or someone you live with / Do you have a partner, or do you live with someone?","1=Yes; 2=No (no partner, and I live alone)",
+T2,People,name_partner,Initials/nickname: partner,"Initials or a nickname of the one person in this group you feel closest to (for example, your partner):",text,
+T2,People,same_partner,Same person as T1: partner,Is «initials of partner» the same person you named for this group in the first survey (about two weeks ago)?,1=Yes; 2=No; 3=Not sure,shown if has_partner=1
+T2,People,has_friends,Has a person: friends,2. Your friends / Do you have at least one friend?,1=Yes; 2=No,
+T2,People,name_friends,Initials/nickname: friends,Initials or a nickname of the friend you feel closest to:,text,
+T2,People,same_friends,Same person as T1: friends,Is «initials of friends» the same person you named for this group in the first survey (about two weeks ago)?,1=Yes; 2=No; 3=Not sure,shown if has_friends=1
+T2,People,has_family,Has a person: family,"3. Your family / Apart from anyone you named above, is there a family member you are in contact with?",1=Yes; 2=No,
+T2,People,name_family,Initials/nickname: family,Initials or a nickname of the family member you feel closest to:,text,
+T2,People,same_family,Same person as T1: family,Is «initials of family» the same person you named for this group in the first survey (about two weeks ago)?,1=Yes; 2=No; 3=Not sure,shown if has_family=1
+T2,People,has_work,Has a person: work,"4. Work, study, or other parts of your life / Apart from the people named above, is there someone from your work, study, or another part of your life (for example, a colleague, fellow student, neighbour or team mate)?",1=Yes; 2=No,
+T2,People,name_work,Initials/nickname: work,Initials or a nickname of the person in this group you feel closest to:,text,
+T2,People,same_work,Same person as T1: work,Is «initials of work» the same person you named for this group in the first survey (about two weeks ago)?,1=Yes; 2=No; 3=Not sure,shown if has_work=1
+T2,SOS,sos_json,SOS raw data (JSON),Self and Others Scale raw data,text,JSON with all SOS data
+T2,SRG_partner,srg_partner_1,SR-G: partner,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_2,SR-G: partner,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_3,SR-G: partner,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_4,SR-G: partner,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_5,SR-G: partner,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_6,SR-G: partner,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_7,SR-G: partner,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_partner,srg_partner_8,SR-G: partner,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,IOS_partner,ios_partner,IOS: partner,"Which picture best describes your relationship with «initials of partner»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_partner=1
+T2,SRG_friends,srg_friends_1,SR-G: friends,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_2,SR-G: friends,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_3,SR-G: friends,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_4,SR-G: friends,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_5,SR-G: friends,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_6,SR-G: friends,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_7,SR-G: friends,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_friends,srg_friends_8,SR-G: friends,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,IOS_friends,ios_friends,IOS: friends,"Which picture best describes your relationship with «initials of friends»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_friends=1
+T2,SRG_family,srg_family_1,SR-G: family,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_2,SR-G: family,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_3,SR-G: family,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_4,SR-G: family,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_5,SR-G: family,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_6,SR-G: family,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_7,SR-G: family,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_family,srg_family_8,SR-G: family,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,IOS_family,ios_family,IOS: family,"Which picture best describes your relationship with «initials of family»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_family=1
+T2,SRG_work,srg_work_1,SR-G: work,"[SR-G item 1: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_2,SR-G: work,"[SR-G item 2: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_3,SR-G: work,"[SR-G item 3: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_4,SR-G: work,"[SR-G item 4: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_5,SR-G: work,"[SR-G item 5: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_6,SR-G: work,"[SR-G item 6: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_7,SR-G: work,"[SR-G item 7: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,SRG_work,srg_work_8,SR-G: work,"[SR-G item 8: paste the exact wording from Rossignac-Milon et al. (2021), Appendix A]",1=Strongly disagree; 2=Disagree; 3=Somewhat disagree; 4=Neither agree nor disagree; 5=Somewhat agree; 6=Agree; 7=Strongly agree,
+T2,IOS_work,ios_work,IOS: work,"Which picture best describes your relationship with «initials of work»? Click a picture, or the number below it. *[IOS picture: 7 pairs of circles, Self and Other, from separate to strongly overlapping]*",1=1; 2=2; 3=3; 4=4; 5=5; 6=6; 7=7,shown if has_work=1
+T2,WHO5,who5_1,WHO-5 Well-Being Index,I have felt cheerful and in good spirits.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T2,WHO5,who5_2,WHO-5 Well-Being Index,I have felt calm and relaxed.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T2,WHO5,who5_3,WHO-5 Well-Being Index,I have felt active and vigorous.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T2,WHO5,who5_4,WHO-5 Well-Being Index,I woke up feeling fresh and rested.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T2,WHO5,who5_5,WHO-5 Well-Being Index,My daily life has been filled with things that interest me.,5=All of the time; 4=Most of the time; 3=More than half of the time; 2=Less than half of the time; 1=Some of the time; 0=At no time,
+T2,SWLS,swls_1,Satisfaction With Life Scale,In most ways my life is close to my ideal.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T2,SWLS,swls_2,Satisfaction With Life Scale,The conditions of my life are excellent.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T2,SWLS,swls_3,Satisfaction With Life Scale,I am satisfied with my life.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T2,SWLS,swls_attn,Satisfaction With Life Scale,"To show that you are reading carefully, please select ""Slightly disagree"" for this statement.",1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,attention check: correct = 3
+T2,SWLS,swls_4,Satisfaction With Life Scale,So far I have gotten the important things I want in life.,1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T2,SWLS,swls_5,Satisfaction With Life Scale,"If I could live my life over, I would change almost nothing.",1=Strongly disagree; 2=Disagree; 3=Slightly disagree; 4=Neither agree nor disagree; 5=Slightly agree; 6=Agree; 7=Strongly agree,
+T2,UCLA3,ucla3_1,UCLA 3-item Loneliness Scale,How often do you feel that you lack companionship?,1=Hardly ever; 2=Some of the time; 3=Often,
+T2,UCLA3,ucla3_2,UCLA 3-item Loneliness Scale,How often do you feel left out?,1=Hardly ever; 2=Some of the time; 3=Often,
+T2,UCLA3,ucla3_3,UCLA 3-item Loneliness Scale,How often do you feel isolated from others?,1=Hardly ever; 2=Some of the time; 3=Often,
+T2,MLQP,mlqp_1,"Meaning in Life Questionnaire, Presence subscale",I understand my life's meaning.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T2,MLQP,mlqp_2,"Meaning in Life Questionnaire, Presence subscale",My life has a clear sense of purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T2,MLQP,mlqp_3,"Meaning in Life Questionnaire, Presence subscale",I have a good sense of what makes my life meaningful.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T2,MLQP,mlqp_4,"Meaning in Life Questionnaire, Presence subscale",I have discovered a satisfying life purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,
+T2,MLQP,mlqp_5,"Meaning in Life Questionnaire, Presence subscale",My life has no clear purpose.,1=Absolutely untrue; 2=Mostly untrue; 3=Somewhat untrue; 4=Can't say true or false; 5=Somewhat true; 6=Mostly true; 7=Absolutely true,reverse-scored
+T2,MSPSS,mspss_1,Multidimensional Scale of Perceived Social Support,There is a special person who is around when I am in need.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_2,Multidimensional Scale of Perceived Social Support,There is a special person with whom I can share my joys and sorrows.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_3,Multidimensional Scale of Perceived Social Support,My family really tries to help me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_4,Multidimensional Scale of Perceived Social Support,I get the emotional help and support I need from my family.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_5,Multidimensional Scale of Perceived Social Support,I have a special person who is a real source of comfort to me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_6,Multidimensional Scale of Perceived Social Support,My friends really try to help me.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_7,Multidimensional Scale of Perceived Social Support,I can count on my friends when things go wrong.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_attn,Multidimensional Scale of Perceived Social Support,"Please select ""Mildly agree"" for this statement.",1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,attention check: correct = 5
+T2,MSPSS,mspss_8,Multidimensional Scale of Perceived Social Support,I can talk about my problems with my family.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_9,Multidimensional Scale of Perceived Social Support,I have friends with whom I can share my joys and sorrows.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_10,Multidimensional Scale of Perceived Social Support,There is a special person in my life who cares about my feelings.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_11,Multidimensional Scale of Perceived Social Support,My family is willing to help me make decisions.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,MSPSS,mspss_12,Multidimensional Scale of Perceived Social Support,I can talk about my problems with my friends.,1=Very strongly disagree; 2=Strongly disagree; 3=Mildly disagree; 4=Neutral; 5=Mildly agree; 6=Strongly agree; 7=Very strongly agree,
+T2,PHQ4,phq4_1,Patient Health Questionnaire-4,"Feeling nervous, anxious or on edge",0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T2,PHQ4,phq4_2,Patient Health Questionnaire-4,Not being able to stop or control worrying,0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T2,PHQ4,phq4_3,Patient Health Questionnaire-4,Little interest or pleasure in doing things,0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T2,PHQ4,phq4_4,Patient Health Questionnaire-4,"Feeling down, depressed, or hopeless",0=Not at all; 1=Several days; 2=More than half the days; 3=Nearly every day,
+T2,CMQ,cmq_1,Conspiracy Mentality Questionnaire,"… many very important things happen in the world, which the public is never informed about.",0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T2,CMQ,cmq_2,Conspiracy Mentality Questionnaire,… politicians usually do not tell us the true motives for their decisions.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T2,CMQ,cmq_3,Conspiracy Mentality Questionnaire,… government agencies closely monitor all citizens.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T2,CMQ,cmq_4,Conspiracy Mentality Questionnaire,… events which superficially seem to lack a connection are often the result of secret activities.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T2,CMQ,cmq_5,Conspiracy Mentality Questionnaire,… there are secret organizations that greatly influence political decisions.,0=0% certainly not; 1=10%; 2=20%; 3=30%; 4=40%; 5=50% undecided; 6=60%; 7=70%; 8=80%; 9=90%; 10=100% certain,
+T2,End,serious,Seriousness check,Did you answer this survey attentively and honestly? Your answer does not affect your payment; it only helps us to decide which data to analyse.,"1=Yes, please use my data; 2=No, please do not use my data",
+T2,End,comments,Comments,Do you have any comments about this survey? (optional),text,
+T1+T2,embedded data,PROLIFIC_PID,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,STUDY_ID,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SESSION_ID,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,wave,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_wording,embedded data,,,"condition: sr = shared-reality instruction, neutral = ""best pictures you and this person"""
+T1+T2,embedded data,SOS_partner,embedded data,,,"SOS score 0–100 (0 = corner, 100 = fully on Self); empty if no person"
+T1+T2,embedded data,SOS_partner_na,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_distance,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_overlap,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_x,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_y,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_position,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_rt,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_first_touch,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_drags,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_keys,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_visits,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_partner_input,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends,embedded data,,,"SOS score 0–100 (0 = corner, 100 = fully on Self); empty if no person"
+T1+T2,embedded data,SOS_friends_na,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_distance,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_overlap,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_x,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_y,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_position,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_rt,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_first_touch,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_drags,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_keys,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_visits,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_friends_input,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family,embedded data,,,"SOS score 0–100 (0 = corner, 100 = fully on Self); empty if no person"
+T1+T2,embedded data,SOS_family_na,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_distance,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_overlap,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_x,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_y,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_position,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_rt,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_first_touch,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_drags,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_keys,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_visits,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_family_input,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work,embedded data,,,"SOS score 0–100 (0 = corner, 100 = fully on Self); empty if no person"
+T1+T2,embedded data,SOS_work_na,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_distance,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_overlap,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_x,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_y,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_position,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_rt,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_first_touch,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_drags,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_keys,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_visits,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_work_input,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_mean,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_n_na,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_order,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_square_px,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_duration,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_version,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_status,embedded data,,,complete / no_persons / error_no_mount
+T1+T2,embedded data,SOS_wording_shown,embedded data,,,see self-others-scale/README.md
+T1+T2,embedded data,SOS_n_persons,embedded data,,,number of persons placed (categories with someone)

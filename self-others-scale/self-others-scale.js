@@ -138,10 +138,10 @@
     '.sos-na input{width:18px;height:18px;margin:0;accent-color:#000;cursor:pointer}',
     '.sos-msg{min-height:1.5em;margin:8px 0 0;font-size:15px;font-weight:600}',
     '.sos-nav{display:flex;justify-content:space-between;gap:12px;margin:10px auto 0;max-width:440px}',
-    '.sos-btn{font:inherit;font-size:16px;padding:10px 28px;border:2px solid #000;background:#fff;color:#000;border-radius:4px;cursor:pointer;min-width:110px}',
-    '.sos-btn:hover,.sos-btn:focus-visible{background:#000;color:#fff;outline:none}',
-    '.sos-btn[disabled]{opacity:.4;cursor:default}',
-    '.sos-btn-next{margin-left:auto}',
+    '.sos-root .sos-btn{font:inherit;font-size:16px;padding:10px 28px;border:2px solid #000;background:#fff;color:#000;border-radius:4px;cursor:pointer;min-width:110px}',
+    '.sos-root .sos-btn:hover,.sos-root .sos-btn:focus-visible{background:#000;color:#fff;outline:none}',
+    '.sos-root .sos-btn[disabled]{opacity:.4;cursor:default}',
+    '.sos-root .sos-btn-next{margin-left:auto}',
     '.sos-hidden{visibility:hidden}',
     '.sos-debug{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:14px auto 0;max-width:440px;text-align:left;white-space:pre;border:1px dashed #000;padding:6px 8px}'
   ].join('\n');
